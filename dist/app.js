@@ -111,164 +111,94 @@ if (legalDialog) {
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Offre exceptionnelle : pop-up affiché une fois par visite, puis accessible par un bouton
+
+// Offre exceptionnelle : détail en fenêtre, ouvert uniquement à la demande (boutons [data-open-offer])
 (() => {
   if (!document.querySelector('.footer')) return;
-  const script = document.currentScript || document.querySelector('script[src$="app.js"]');
+  const script = document.currentScript || document.querySelector('script[src*="app.js"]');
   const base = new URL('.', script.src).href;
-  const KEY = 'diana-offre-vue';
   const onBooking = /reserver\.html$/.test(location.pathname);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const svgIcon = (paths, size = 20) => {
+    const svg = document.createElementNS(STAR_NS, 'svg');
+    [['viewBox', '0 0 24 24'], ['width', size], ['height', size], ['aria-hidden', 'true'], ['focusable', 'false'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([k, v]) => svg.setAttribute(k, v));
+    paths.forEach(d => { const p = document.createElementNS(STAR_NS, 'path'); p.setAttribute('d', d); svg.append(p); });
+    return svg;
+  };
 
-  const dialog = el('dialog', 'offer-dialog');
-  dialog.setAttribute('aria-labelledby', 'offer-title');
-  const close = el('button', 'dialog-close', '×');
-  close.type = 'button'; close.setAttribute('aria-label', 'Fermer l’offre');
-  const visual = el('div', 'offer-visual');
-  const img = el('img'); img.src = base + 'assets/beauty.jpg'; img.alt = ''; img.width = 1800; img.height = 2697;
-  visual.append(img);
-  const seal = el('span', 'offer-seal'); seal.append(starIcon()); seal.setAttribute('aria-hidden', 'true');
-  const body = el('div', 'offer-body');
-  const title = el('h2'); title.id = 'offer-title'; title.append('Offre ', el('em', '', 'exceptionnelle.'));
-  const deal = el('p', 'offer-deal');
-  deal.append('À l’achat de ', el('strong', '', '6 soins à CHF 150.–'), el('span', 'offer-total', 'soit CHF 900.–'));
-  const gift = el('div', 'offer-gift');
-  const price = el('p', 'offer-price'); price.append(el('small', '', 'CHF'), ' 150.–');
-  gift.append(el('p', 'eyebrow', 'NOUS VOUS OFFRONS'), price, el('p', 'offer-gift-text', 'en produits personnalisés PAYOT'));
-  const perks = el('ul', 'offer-perks');
-  ['Diagnostic offert', 'Routine sur mesure', 'Visage & corps'].forEach(t => { const li = el('li'); const sp = el('span'); sp.append(starIcon()); li.append(sp, t); perks.append(li); });
-  const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Profiter de l’offre ', el('span', '', '↗'));
-  cta.lastChild.setAttribute('aria-hidden', 'true');
-  const tel = el('a', 'text-link'); tel.href = 'tel:+41213239443'; tel.append('Ou par téléphone · 021 323 94 43 ', el('span', '', '↗'));
-  body.append(el('p', 'eyebrow', 'INSTITUT DIANA · AMBASSADRICE PAYOT PARIS'), title, deal, gift, perks, cta, tel, el('p', 'offer-note', 'Sur rendez-vous uniquement.'));
-  dialog.append(close, visual, body, seal);
+  const openers = document.querySelectorAll('[data-open-offer]');
+  if (openers.length) {
+    const dialog = el('dialog', 'offer-dialog');
+    dialog.setAttribute('aria-labelledby', 'offer-title');
+    const close = el('button', 'dialog-close', '×');
+    close.type = 'button'; close.setAttribute('aria-label', 'Fermer l’offre');
+    const visual = el('div', 'offer-visual');
+    const img = el('img'); img.src = base + 'assets/beauty.jpg'; img.alt = ''; img.width = 1800; img.height = 2697; img.loading = 'lazy';
+    visual.append(img);
+    const body = el('div', 'offer-body');
+    const title = el('h2'); title.id = 'offer-title'; title.append('Offre ', el('em', '', 'exceptionnelle.'));
+    const deal = el('p', 'offer-deal');
+    deal.append('À l’achat de ', el('strong', '', '6 soins à CHF 150.–'), el('span', 'offer-total', 'soit CHF 900.–'));
+    const gift = el('div', 'offer-gift');
+    const price = el('p', 'offer-price'); price.append(el('small', '', 'CHF'), ' 150.–');
+    gift.append(el('p', 'offer-gift-label', 'Nous vous offrons'), price, el('p', 'offer-gift-text', 'en produits personnalisés PAYOT'));
+    const perks = el('p', 'offer-perks', 'Diagnostic offert · Routine sur mesure · Visage & corps');
+    const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Réserver mon premier soin ', el('span', '', '↗'));
+    cta.lastChild.setAttribute('aria-hidden', 'true');
+    body.append(title, deal, gift, perks, cta, el('p', 'offer-note', 'Sur rendez-vous uniquement · 021 323 94 43'));
+    dialog.append(close, visual, body);
+    document.body.append(dialog);
+    const shut = () => dialog.close();
+    close.addEventListener('click', shut);
+    dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); });
+    openers.forEach(b => b.addEventListener('click', () => { if (!dialog.open) dialog.showModal(); }));
+  }
 
-  const pill = el('button', 'offer-pill');
-  pill.type = 'button';
-  // Icône cadeau dessinée, taille fixée en attributs (rendu identique sur Safari / iPhone)
-  const giftIcon = document.createElementNS(STAR_NS, 'svg');
-  [['class', 'gift-icon'], ['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true'], ['focusable', 'false'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([k, v]) => giftIcon.setAttribute(k, v));
-  ['M3.5 8.5h17v4h-17z', 'M5 12.5v8h14v-8', 'M12 8.5v12', 'M12 8.5C10.5 5 7 4.2 6.6 6.2 6.3 7.8 9 8.5 12 8.5', 'M12 8.5c1.5-3.5 5-4.3 5.4-2.3.3 1.6-2.4 2.3-5.4 2.3'].forEach(d => { const p = document.createElementNS(STAR_NS, 'path'); p.setAttribute('d', d); giftIcon.append(p); });
-  const label = el('span', 'offer-pill-text');
-  label.append('Offre exceptionnelle', el('small', '', 'CHF 150.– de produits offerts'));
-  pill.append(giftIcon, label);
-  pill.firstChild.setAttribute('aria-hidden', 'true');
-  document.body.append(dialog, pill);
-
-  const open = () => { if (!dialog.open) { dialog.showModal(); pill.classList.remove('is-visible'); } };
-  const shut = () => dialog.close();
-  dialog.addEventListener('close', () => { try { sessionStorage.setItem(KEY, '1'); } catch {} pill.classList.add('is-visible'); });
-  close.addEventListener('click', shut);
-  cta.addEventListener('click', () => { try { sessionStorage.setItem(KEY, '1'); } catch {} });
-  dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); });
-  pill.addEventListener('click', open);
-  document.querySelectorAll('[data-open-offer]').forEach(b => b.addEventListener('click', open));
-
-  // Barre fixe en bas de l’écran sur mobile : offre · réserver · appeler
+  // Barre fixe mobile : Réserver + téléphone. Apparaît après le premier écran,
+  // se masque quand on descend, réapparaît quand on remonte.
   if (!onBooking) {
     const bar = el('nav', 'mobile-cta');
     bar.setAttribute('aria-label', 'Réserver');
-    const offerBtn = el('button', 'mobile-cta-offer');
-    offerBtn.type = 'button'; offerBtn.setAttribute('aria-label', 'Voir l’offre exceptionnelle');
-    offerBtn.append(giftIcon.cloneNode(true), el('span', '', 'Offre'));
-    offerBtn.addEventListener('click', open);
     const book = el('a', 'mobile-cta-book'); book.href = base + 'reserver.html';
     book.append('Réserver un soin ', el('span', '', '↗'));
+    book.lastChild.setAttribute('aria-hidden', 'true');
     const call = el('a', 'mobile-cta-call'); call.href = 'tel:+41213239443'; call.setAttribute('aria-label', 'Appeler l’institut au 021 323 94 43');
-    const phone = document.createElementNS(STAR_NS, 'svg');
-    [['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([k, v]) => phone.setAttribute(k, v));
-    const pp = document.createElementNS(STAR_NS, 'path');
-    pp.setAttribute('d', 'M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z');
-    phone.append(pp); call.append(phone);
-    bar.append(offerBtn, book, call);
+    call.append(svgIcon(['M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z']));
+    bar.append(book, call);
     document.body.append(bar);
     document.body.classList.add('has-mobile-cta');
-    // Sur l’accueil, la barre apparaît dès qu’on quitte le haut de page ; ailleurs, tout de suite
-    const isHome = !!document.querySelector('.hero');
-    const showBar = () => document.body.classList.toggle('cta-visible', !isHome || window.scrollY > 250);
-    window.addEventListener('scroll', showBar, { passive: true });
-    showBar();
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      const nearBottom = y + window.innerHeight > document.documentElement.scrollHeight - 80;
+      const pastFirstScreen = y > window.innerHeight * 0.7;
+      if (!pastFirstScreen) document.body.classList.remove('cta-visible');
+      else if (y < lastY - 6 || nearBottom) document.body.classList.add('cta-visible');
+      else if (y > lastY + 6) document.body.classList.remove('cta-visible');
+      lastY = y;
+    };
+    window.addEventListener('scroll', update, { passive: true });
   }
-
-  let seen = false;
-  try { seen = sessionStorage.getItem(KEY) === '1'; } catch {}
-  if (seen || onBooking) pill.classList.add('is-visible');
-  else setTimeout(() => { if (!document.querySelector('dialog[open]') && !document.body.classList.contains('menu-open')) open(); else pill.classList.add('is-visible'); }, 2500);
 })();
 
-// Sélecteur de design (comme un choix de langue) : 4 thèmes, mémorisés sur l’appareil
+// Filtres de la page Soins : Tous · Visage · Corps · Épilation · Moins de 45 min
 (() => {
-  const header = document.querySelector('.header');
-  if (!header) return;
-  const THEMES = [
-    { id: 'original', name: 'Bordeaux', desc: 'L’original · crème & bordeaux', a: '#f5f1e9', b: '#53212e' },
-    { id: 'moderne', name: 'Moderne', desc: 'Noir & blanc', a: '#ffffff', b: '#0b0b0b' },
-    { id: 'sauge', name: 'Sauge', desc: 'Vert sauge & lin', a: '#f2f0e8', b: '#3e5141' },
-    { id: 'nuit', name: 'Nuit dorée', desc: 'Noir & or', a: '#15130f', b: '#c9a45c' },
-  ];
-  const root = document.documentElement;
-  const current = () => root.getAttribute('data-theme') || 'original';
-  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-  const swatch = t => { const s = mk('span', 'swatch'); s.style.setProperty('--a', t.a); s.style.setProperty('--b', t.b); s.setAttribute('aria-hidden', 'true'); return s; };
-  const options = [];
-
-  function apply(id) {
-    if (id === 'original') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', id);
-    try { localStorage.setItem('diana-theme', id); } catch {}
-    const t = THEMES.find(x => x.id === id);
-    btnSwatch.style.setProperty('--a', t.a); btnSwatch.style.setProperty('--b', t.b);
-    options.forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === id)));
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim());
-  }
-
-  // Bouton + menu dans l’en-tête
-  const wrap = mk('div', 'theme-switch');
-  const btn = mk('button', 'theme-btn');
-  btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-label', 'Changer le design du site');
-  const btnSwatch = swatch(THEMES.find(t => t.id === current()));
-  btn.append(btnSwatch, mk('span', 'label', 'Design'), mk('span', 'chev', '▾'));
-  btn.lastChild.setAttribute('aria-hidden', 'true');
-  const menu = mk('div', 'theme-menu');
-  menu.setAttribute('role', 'menu');
-  menu.append(mk('p', '', 'CHOISIR LE DESIGN'));
-  THEMES.forEach(t => {
-    const o = mk('button', 'theme-option');
-    o.type = 'button'; o.dataset.theme = t.id; o.setAttribute('role', 'menuitemradio');
-    const txt = mk('span'); txt.append(t.name, mk('small', '', t.desc));
-    const check = mk('span', 'check', '✓'); check.setAttribute('aria-hidden', 'true');
-    o.append(swatch(t), txt, check);
-    o.addEventListener('click', () => { apply(t.id); toggle(false); btn.focus(); });
-    menu.append(o); options.push(o);
-  });
-  wrap.append(btn, menu);
-  header.insertBefore(wrap, header.querySelector('.header-cta'));
-
-  function toggle(open) { wrap.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); if (open) (menu.querySelector('[aria-checked=true]') || options[0]).focus(); }
-  btn.addEventListener('click', () => toggle(!wrap.classList.contains('open')));
-  document.addEventListener('click', e => { if (!wrap.contains(e.target)) toggle(false); });
-  menu.addEventListener('keydown', e => {
-    const i = options.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); options[(i + 1) % options.length].focus(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); options[(i - 1 + options.length) % options.length].focus(); }
-    if (e.key === 'Escape') { toggle(false); btn.focus(); }
-  });
-
-  // Version du menu mobile
-  const mobileNav = document.querySelector('.mobile-nav');
-  if (mobileNav) {
-    const box = mk('div', 'mobile-themes');
-    box.append(mk('p', '', 'DESIGN DU SITE'));
-    const row = mk('div');
-    row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Design du site');
-    THEMES.forEach(t => {
-      const o = mk('button');
-      o.type = 'button'; o.dataset.theme = t.id; o.setAttribute('role', 'radio');
-      o.append(swatch(t), t.name);
-      o.addEventListener('click', () => apply(t.id));
-      row.append(o); options.push(o);
+  const bar = document.querySelector('.soin-filters');
+  if (!bar) return;
+  const cards = [...document.querySelectorAll('.soin-grid .soin-card')];
+  const groups = [...document.querySelectorAll('.soin-group')];
+  const status = document.querySelector('#filter-status');
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    const f = b.dataset.filter;
+    bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = f === 'all' || (f === 'short' ? c.dataset.short === '1' : c.dataset.cat === f);
+      c.hidden = !ok; if (ok) { shown++; c.classList.add('visible'); }
     });
-    box.append(row); mobileNav.append(box);
-  }
-  apply(current());
+    groups.forEach(g => { g.hidden = !g.querySelector('.soin-card:not([hidden])'); });
+    if (status) status.textContent = `${shown} soin${shown > 1 ? 's' : ''}`;
+  });
 })();

@@ -130,3 +130,43 @@ html[data-theme=nuit] .offer-band .book-button{background:var(--accent);color:#1
 .inner .perks{margin-top:10px}
 @media(min-width:801px){.hero-bottom{display:none}.hero-seal{bottom:30px}}
 @media(min-width:801px){.hero-image-caption{left:90px}}@media(max-width:600px){.hero-trust{display:block}.hero-trust .star{margin-right:8px}}
+/* =====================================================================
+   VERSION ALLÉGÉE (brief UX) — moins d’éléments, plus d’espace, lisible
+   ===================================================================== */
+/* Mentions décoratives retirées */
+.section-label,.photo-note,.signature span,.soin-card-num{display:none}
+.treatment-number{display:none}.booking-step .treatment-number{display:inline}
+.treatment-detail>div{padding-left:0}.treatment h3 button{gap:0}
+.page-hero{padding-bottom:30px}.page-hero-grid{align-items:flex-end}
+/* Lisibilité : plus rien de minuscule */
+.hero-copy>.eyebrow,.contact-lead>.eyebrow,.address-card>.eyebrow,.pause-content>.eyebrow,.soin-detail-copy>.eyebrow,.offer-band .eyebrow,.booking-summary>.eyebrow,.manifesto .eyebrow{font-size:11px;letter-spacing:.14em}
+.header-cta{font-size:12px}.gallery-caption{font-size:11px}.photo-disclaimer{font-size:11px}.treatment-note{font-size:13px}.price-label{font-size:11px;letter-spacing:.06em;text-transform:none}.price-note{font-size:12px}.footer-top p{font-size:13px}.footer-bottom{font-size:11px;letter-spacing:.06em}.footer-bottom button{font-size:11px}.footer-nav{font-size:13px}.address-foot{font-size:13px}.contact-lead>.body-copy{font-size:14px}.field label,.field>p{font-size:11px}.slot-label{font-size:11px}
+/* Avantages : une ligne fine, sans fond */
+.perks{background:none;border-top:0;border-bottom:1px solid var(--line)}.perks ul{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px var(--gutter)}.perks li{flex-direction:row;align-items:center;gap:10px;padding:0;border:0}.perks li>span:last-child{display:none}.perk-icon{margin:0;font-size:14px}.perks strong{font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:.01em}
+/* Univers de soins : intro « esprit Diana » */
+.treatments-intro{max-width:380px;display:flex;flex-direction:column;gap:18px}.treatments-intro .body-copy{font-size:14px}.treatments-intro .text-link{max-width:220px}
+/* Cartes de soins simplifiées, cliquables en entier */
+.soin-card{display:block}.soin-card-link{display:flex;flex-direction:column;height:100%;color:inherit}.soin-card-image{display:block}.soin-card-body{display:flex;flex-direction:column;flex:1;padding-top:22px}.soin-card h3{margin:0 0 10px;transition:color .3s}.soin-card-link:hover h3{color:var(--accent)}.soin-card-text{display:block;font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:18px}.soin-card-price{margin-top:auto;display:flex;align-items:baseline;gap:6px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}.soin-card-price small{font-size:12px;color:var(--muted)}.soin-card-arrow{margin-left:auto;font-size:18px;transition:transform .3s}.soin-card-link:hover .soin-card-arrow{transform:translate(3px,-3px)}.soin-card-link:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.soin-card[hidden],.soin-group[hidden]{display:none}
+/* Filtres de la page Soins */
+.soin-filters{align-items:center}.soin-filters button{font-size:12px;padding:10px 18px;border:1px solid var(--line);border-radius:40px;background:transparent;color:var(--ink);transition:background .3s,color .3s,border-color .3s}.soin-filters button:hover{border-color:var(--ink)}.soin-filters button[aria-pressed=true]{background:var(--wine);color:var(--paper);border-color:var(--wine)}.filter-status{font-size:12px;color:var(--muted);margin-left:8px}.soin-filters a{margin-left:auto}
+.soin-group{padding-top:70px}.soin-group-head{grid-template-columns:1fr auto;margin-bottom:40px}
+/* Offre : une seule ligne discrète sur les fiches et les tarifs */
+.offer-inline{border:0;padding:14px 0 0;margin-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:10px}.offer-inline strong{color:var(--ink)}.offer-inline:hover{background:none;color:var(--ink)}.offer-inline:hover>span:last-child{transform:translate(3px,-3px)}.offer-inline>span:last-child{transition:transform .3s}.tarifs .offer-inline{grid-column:1/-1;max-width:640px;margin-top:-30px}
+.offer-dialog{grid-template-columns:38% 1fr}.offer-gift-label{font-size:12px;color:var(--accent)}.offer-perks{display:block;font-size:13px;color:var(--muted);margin:0 0 24px}.offer-note{font-size:12px}
+/* Page de présentation des designs */
+.designs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.design-card{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);transition:border-color .3s,transform .3s}.design-card:hover{border-color:var(--ink);transform:translateY(-4px)}.design-card strong{font-family:var(--serif);font-weight:400;font-size:32px}.design-card>span:nth-of-type(2){font-size:13px;color:var(--muted);line-height:1.6}.design-card .text-link{margin-top:auto;font-size:12px}.design-preview{display:block;aspect-ratio:1.2;position:relative;border-radius:120px 120px 0 0;overflow:hidden}.design-preview span:first-child{position:absolute;inset:0}.design-preview span:last-child{position:absolute;left:18%;right:18%;top:22%;bottom:0;border-radius:200px 200px 0 0}
+.design-original .design-preview span:first-child{background:#f5f1e9}.design-original .design-preview span:last-child{background:#53212e}.design-moderne .design-preview{border-radius:0}.design-moderne .design-preview span:first-child{background:#fff;box-shadow:inset 0 0 0 1px #0002}.design-moderne .design-preview span:last-child{background:#0b0b0b;border-radius:0}.design-sauge .design-preview span:first-child{background:#f2f0e8}.design-sauge .design-preview span:last-child{background:#3e5141}.design-nuit .design-preview span:first-child{background:#15130f}.design-nuit .design-preview span:last-child{background:#c9a45c}
+@media(max-width:1100px){.designs-grid{grid-template-columns:repeat(2,1fr)}}
+/* Mobile : tailles minimales et barre discrète */
+@media(max-width:800px){
+  .hero-description{font-size:14px}.hero-copy>.eyebrow{font-size:10px}.round-link{font-size:12px}.light-link{font-size:12px}.text-link{font-size:12px}.treatment-detail p{font-size:14px}.treatment-detail .text-link{font-size:12px}.treatment-note{font-size:13px}.gallery-caption{font-size:11px}.photo-disclaimer{font-size:11px}
+  .contact-lead>.eyebrow,.address-card>.eyebrow,.pause-content>.eyebrow{font-size:11px}.contact-lead>.body-copy{font-size:14px}.address-foot{font-size:13px}.footer-top p{font-size:13px}.footer-bottom{font-size:11px}.footer-bottom button{font-size:11px}.mobile-nav>a span{font-size:11px}.breadcrumb{font-size:12px}
+  .perks ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:20px var(--gutter)}.perks li,.perks li:first-child,.perks li:nth-child(even){padding:0;border:0}.perks strong{font-size:13px}
+  .treatments-intro{margin-top:18px}
+  .soin-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.soin-filters::-webkit-scrollbar{display:none}.soin-filters button{flex:none}.filter-status,.soin-filters a{display:none}
+  .soin-card-image{aspect-ratio:1.5}.soin-card-text{font-size:14px}
+  .has-mobile-cta .mobile-cta{gap:10px}.mobile-cta-call{min-width:54px}
+  .designs-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){.soin-grid{gap:44px}.perks strong{font-size:12.5px}}

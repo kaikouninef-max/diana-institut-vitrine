@@ -1,2 +1,11 @@
-// Applique le design choisi avant l’affichage (évite un flash de l’ancien thème)
-(function () { try { var t = localStorage.getItem('diana-theme'); if (t && /^(moderne|sauge|nuit)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+// Design du site. Lien caché pour présenter les designs : ajouter ?design=moderne | sauge | nuit | original à l’adresse
+// (voir la page designs.html). Le choix est mémorisé sur l’appareil.
+(function () {
+  var ok = /^(moderne|sauge|nuit)$/, root = document.documentElement, t = null;
+  try {
+    var q = new URLSearchParams(location.search).get('design');
+    if (q === 'original' || ok.test(q || '')) localStorage.setItem('diana-theme', q);
+    t = localStorage.getItem('diana-theme');
+  } catch (e) {}
+  if (t && ok.test(t)) root.setAttribute('data-theme', t);
+})();

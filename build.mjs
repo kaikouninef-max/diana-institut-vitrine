@@ -136,7 +136,7 @@ function art(motif, cat) {
 // ---------------------------------------------------------------- Gabarit commun
 const NAV = [['histoire.html', 'Notre histoire'], ['soins.html', 'Les soins'], ['tarifs.html', 'Tarifs'], ['contact.html', 'Contact']];
 
-function layout({ base = '', title, description, active, body, bodyClass = 'inner', scripts = [] }) {
+function layout({ base = '', title, description, active, body, bodyClass = 'inner', scripts = [], robots = '' }) {
   const nav = NAV.map(([href, label]) => `<a href="${base}${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const mnav = NAV.map(([href, label], i) => `<a href="${base}${href}"${active === href ? ' aria-current="page"' : ''}>${label} <span>${pad(i + 1)}</span></a>`).join('');
   return `<!DOCTYPE html>
@@ -146,7 +146,8 @@ function layout({ base = '', title, description, active, body, bodyClass = 'inne
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f1e9">
   <title>${esc(title)} · Diana — Institut de beauté Lausanne</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description)}">${robots ? `
+  <meta name="robots" content="${robots}">` : ''}
   <meta property="og:title" content="${esc(title)} · Diana — Institut de beauté">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
@@ -191,22 +192,24 @@ function pricePicker(s, idPrefix, base = '', book = true) {
 }
 
 function soinCard(s, base, i, idPrefix = 'f') {
-  const c = catOf(s.cat);
   const url = `${base}soins/${s.slug}.html`;
-  return `<article class="soin-card reveal">
-  <a class="soin-card-image" href="${url}" tabindex="-1" aria-hidden="true"><img src="${base}assets/soins/${s.slug}.svg" alt="" width="800" height="1000" loading="lazy"><span class="soin-card-num">${pad(i + 1)}</span></a>
-  <div class="soin-card-body">
-    <p class="eyebrow">${c.label}</p>
-    <h3><a href="${url}">${esc(s.name)}</a></h3>
-    <p class="soin-card-text">${esc(s.short)}</p>
-    ${pricePicker(s, idPrefix, base)}
-    <div class="soin-card-links"><a class="text-link" href="${url}">Découvrir le soin <span aria-hidden="true">↗</span></a></div>
-  </div>
+  const min = Math.min(...s.options.map(o => o.price));
+  const several = new Set(s.options.map(o => o.price)).size > 1;
+  const shortest = Math.min(...s.options.map(o => o.minutes));
+  const duration = s.showDuration === false ? '' : (new Set(s.options.map(o => o.minutes)).size > 1 ? '' : ` · ${s.options[0].minutes} min`);
+  return `<article class="soin-card reveal" data-cat="${s.cat}" data-short="${shortest <= 45 ? 1 : 0}">
+  <a class="soin-card-link" href="${url}">
+    <span class="soin-card-image"><img src="${base}assets/soins/${s.slug}.svg" alt="" width="800" height="1000" loading="lazy"></span>
+    <span class="soin-card-body">
+      <h3>${esc(s.name)}</h3>
+      <span class="soin-card-text">${esc(s.short)}</span>
+      <span class="soin-card-price">${several ? '<small>dès</small> ' : ''}CHF ${chf(min)}<small>${duration}</small><span class="soin-card-arrow" aria-hidden="true">↗</span></span>
+    </span>
+  </a>
 </article>`;
 }
 
 const pageHero = (label, right, title, text) => `    <section class="page-hero section-pad" aria-labelledby="page-title">
-      <div class="section-label reveal"><span>${label}</span><span>${right}</span></div>
       <div class="page-hero-grid"><h1 id="page-title" class="reveal">${title}</h1><p class="body-copy reveal">${text}</p></div>
     </section>`;
 
@@ -216,13 +219,12 @@ function soinsPage() {
   const groups = categories.map((c, ci) => {
     const list = soins.filter(s => s.cat === c.id);
     return `    <section class="soin-group section-pad" id="${c.id}" aria-labelledby="g-${c.id}">
-      <div class="soin-group-head reveal"><span class="treatment-number">${pad(ci + 1)}</span><h2 id="g-${c.id}">${esc(c.name)}</h2><p class="body-copy">${esc(c.intro)}<br><span class="group-count">${list.length} soin${list.length > 1 ? 's' : ''}</span></p></div>
+      <div class="soin-group-head reveal"><h2 id="g-${c.id}">${esc(c.name)}</h2><p class="body-copy">${esc(c.intro)}</p></div>
       <div class="soin-grid">${list.map(s => soinCard(s, '', n++)).join('\n')}</div>
     </section>`;
   }).join('\n');
-  const body = `${pageHero('LES SOINS — LA CARTE COMPLÈTE', 'À CHAQUE ENVIE, SON INSTANT', 'Tous nos<br><em>soins.</em>', 'Choisissez un univers, puis la formule qui vous ressemble :<br>la durée et le prix s’affichent aussitôt.')}
-    <nav class="cat-chips" aria-label="Catégories de soins">${categories.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('')}<a href="tarifs.html">Voir tous les tarifs ↗</a></nav>
-${perksBand()}
+  const body = `${pageHero('LES SOINS — LA CARTE COMPLÈTE', 'À CHAQUE ENVIE, SON INSTANT', 'Tous nos<br><em>soins.</em>', 'Rituels PAYOT pour le visage et le corps, épilation à la cire.<br>Choisissez un soin pour découvrir ses formules et réserver.')}
+    <div class="soin-filters cat-chips" role="group" aria-label="Filtrer les soins"><button type="button" data-filter="all" aria-pressed="true">Tous</button><button type="button" data-filter="visage" aria-pressed="false">Visage</button><button type="button" data-filter="corps" aria-pressed="false">Corps</button><button type="button" data-filter="epilation" aria-pressed="false">Épilation</button><button type="button" data-filter="short" aria-pressed="false">Moins de 45 min</button><span class="filter-status" id="filter-status" aria-live="polite">${soins.length} soins</span><a href="tarifs.html">Tous les tarifs ↗</a></div>
 ${groups}
 ${ctaBand('')}`;
   return layout({ title: 'Les soins', description: 'Tous les soins de l’Institut de beauté Diana à Lausanne : soins du visage, épilation, maquillage et beauté du regard, avec durées et tarifs.', active: 'soins.html', body });
@@ -242,7 +244,7 @@ function soinPage(s) {
           <h1 id="page-title" class="reveal">${esc(s.name)}</h1>
           <p class="large-copy reveal">${esc(s.tagline)}</p>
           ${s.description.map(p => `<p class="body-copy reveal">${esc(p)}</p>`).join('\n          ')}
-          <div class="soin-booking reveal">${pricePicker(s, 'd', base, false)}<a class="book-button" data-book href="../reserver.html?soin=${s.slug}&amp;f=0">Réserver en ligne <span aria-hidden="true">↗</span></a><a class="text-link" href="${TEL}">Ou par téléphone · ${PHONE} <span aria-hidden="true">↗</span></a><p class="price-note">Prix en CHF. Bilan de peau offert. −10 % sur les produits PAYOT le jour du soin. Annulation gratuite jusqu’à 48 h avant.</p><button class="offer-inline" type="button" data-open-offer>${STAR}<span><strong>Offre exceptionnelle</strong> · 6 soins achetés, CHF 150.– de produits PAYOT offerts</span><span aria-hidden="true">↗</span></button></div>
+          <div class="soin-booking reveal">${pricePicker(s, 'd', base, false)}<a class="book-button" data-book href="../reserver.html?soin=${s.slug}&amp;f=0">Réserver en ligne <span aria-hidden="true">↗</span></a><a class="text-link" href="${TEL}">Ou par téléphone · ${PHONE} <span aria-hidden="true">↗</span></a><p class="price-note">Prix en CHF. Bilan de peau offert. −10 % sur les produits PAYOT le jour du soin. Annulation gratuite jusqu’à 48 h avant.</p><button class="offer-inline" type="button" data-open-offer><span><strong>Offre exceptionnelle</strong> · 6 soins achetés, CHF 150.– de produits PAYOT offerts</span><span aria-hidden="true">↗</span></button></div>
           <div class="soin-steps reveal"><h2>Le déroulé</h2><ol>${s.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>
           <div class="soin-for reveal"><h2>Pour qui ?</h2><p class="body-copy">${esc(s.forWho)}</p></div>
           <div class="soin-formulas reveal"><h2>Les formules</h2><ul>${s.options.map(o => `<li><span>${esc(o.label)}</span><span class="dots" aria-hidden="true"></span><span>${dur(s, o)}</span><strong>CHF ${chf(o.price)}</strong></li>`).join('')}</ul></div>
@@ -260,12 +262,12 @@ ${ctaBand(base)}`;
 
 function tarifsPage() {
   const body = `${pageHero('TARIFS — LA CARTE', 'PRIX EN CHF · SUR RENDEZ-VOUS', 'Nos<br><em>tarifs.</em>', 'Institut Diana, ambassadrice PAYOT Paris. L’ensemble des soins et de leurs formules, en un coup d’œil.<br>Pour toute question, l’équipe vous répond au ' + PHONE + '.')}
-${offerBand('')}
     <section class="tarifs section-pad" aria-label="Carte des tarifs">
 ${categories.map((c, ci) => `      <div class="tarif-cat reveal" id="tarifs-${c.id}"><div class="tarif-cat-head"><span class="treatment-number">${pad(ci + 1)}</span><h2>${esc(c.name)}</h2></div>
 ${soins.filter(s => s.cat === c.id).map(s => `        <div class="tarif-soin"><div class="tarif-soin-head"><h3><a href="soins/${s.slug}.html">${esc(s.name)} <span aria-hidden="true">↗</span></a></h3><a class="tarif-book" href="reserver.html?soin=${s.slug}">Réserver</a></div><ul>${s.options.map(o => `<li><span>${esc(o.label)}</span><span class="dots" aria-hidden="true"></span><span class="tarif-duration">${dur(s, o)}</span><strong>CHF ${chf(o.price)}</strong></li>`).join('')}</ul></div>`).join('\n')}
       </div>`).join('\n')}
       <ul class="tarif-notes reveal">${notes.map(n => `<li><span aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span>${esc(n)}</li>`).join('')}</ul>
+      <button class="offer-inline" type="button" data-open-offer><span><strong>Offre exceptionnelle</strong> · 6 soins achetés, CHF 150.– de produits PAYOT offerts</span><span aria-hidden="true">↗</span></button>
       <p class="treatment-note">Prix en CHF. Les tarifs peuvent évoluer : la prestation et le prix vous sont confirmés lors de la prise de rendez-vous.</p>
     </section>
 ${ctaBand('')}`;
@@ -323,6 +325,17 @@ function perksBand() {
 }
 function offerBand(base) {
   return `    <section class="offer-band section-pad" aria-labelledby="offer-band-title"><div class="offer-band-inner reveal"><div class="offer-band-copy"><p class="eyebrow">OFFRE EXCEPTIONNELLE · AMBASSADRICE PAYOT PARIS</p><h2 id="offer-band-title">6 soins achetés,<br><em>CHF 150.– offerts.</em></h2><p class="body-copy">Pour l’achat de 6 soins à CHF 150.– (soit CHF 900.–), l’institut vous offre CHF 150.– en produits personnalisés PAYOT. Diagnostic offert, routine sur mesure, visage &amp; corps.</p></div><div class="offer-band-cta"><p class="offer-band-price"><small>CHF</small> 150.–<span>en produits offerts</span></p><a class="book-button" href="${base}reserver.html">Profiter de l’offre <span aria-hidden="true">↗</span></a><button class="text-link offer-band-more" type="button" data-open-offer>Voir le détail de l’offre <span aria-hidden="true">↗</span></button></div></div></section>`;
+}
+function designsPage() {
+  const designs = [
+    ['original', 'Bordeaux', 'L’original : crème et bordeaux, titres Italiana, arches.', '#f5f1e9', '#53212e'],
+    ['moderne', 'Moderne', 'Noir et blanc, titres linéaires, angles droits, photos en noir et blanc.', '#ffffff', '#0b0b0b'],
+    ['sauge', 'Sauge', 'Vert sauge et lin, esprit nature et douceur.', '#f2f0e8', '#3e5141'],
+    ['nuit', 'Nuit dorée', 'Fond sombre et or, esprit luxe, rappel de l’affiche de l’offre.', '#15130f', '#c9a45c'],
+  ];
+  const body = `${pageHero('PRÉSENTATION', 'PAGE INTERNE · NON RÉFÉRENCÉE', 'Choisir le<br><em>design.</em>', 'Cliquez sur un design : tout le site s’affiche avec ses couleurs.<br>Le choix est mémorisé sur cet appareil.')}
+    <section class="designs section-pad" aria-label="Designs"><div class="designs-grid">${designs.map(([id, name, desc, a, b]) => `<a class="design-card design-${id}" href="index.html?design=${id}"><span class="design-preview" aria-hidden="true"><span></span><span></span></span><strong>${name}</strong><span>${desc}</span><span class="text-link">Voir le site en ${name} <span aria-hidden="true">↗</span></span></a>`).join('')}</div></section>`;
+  return layout({ title: 'Designs', description: 'Présentation des designs du site.', active: '', body, robots: 'noindex,nofollow' });
 }
 function ctaBand(base) {
   return `    <section class="pause pause-small" aria-labelledby="cta-title"><div class="pause-image"><img src="${base}assets/ritual.jpg" alt="" width="1600" height="1067" loading="lazy" data-parallax="0.09"></div><div class="pause-overlay"></div><div class="pause-content"><p class="eyebrow reveal">METTRE LE QUOTIDIEN SUR PAUSE.</p><h2 id="cta-title" class="reveal">Ici, le temps<br>vous <em>appartient.</em></h2><a class="light-link reveal" href="${base}reserver.html">Réserver mon soin <span aria-hidden="true">↗</span></a></div><span class="pause-caption">DIANA · LAUSANNE</span></section>`;
@@ -489,6 +502,7 @@ await writeFile(new URL('tarifs.html', DIST), tarifsPage());
 await writeFile(new URL('histoire.html', DIST), histoirePage());
 await writeFile(new URL('contact.html', DIST), contactPage());
 await writeFile(new URL('reserver.html', DIST), reserverPage());
+await writeFile(new URL('designs.html', DIST), designsPage());
 await mkdir(new URL('admin/', DIST), { recursive: true });
 await writeFile(new URL('admin/login.html', DIST), adminLogin());
 await writeFile(new URL('admin/index.html', DIST), adminDashboard());

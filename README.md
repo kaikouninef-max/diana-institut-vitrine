@@ -29,20 +29,18 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 
 ## Designs au choix
 
-Un bouton « Design » dans l’en-tête (et dans le menu mobile) permet de changer l’apparence du site, comme on changerait de langue :
+Quatre designs existent : **Bordeaux** (l’original, par défaut), **Moderne** (noir & blanc), **Sauge** (vert sauge & lin) et **Nuit dorée** (noir & or). Le sélecteur n’est plus affiché aux visiteuses : pour les présenter, ouvrir la page cachée **`designs.html`** (non référencée) ou ajouter `?design=moderne`, `?design=sauge`, `?design=nuit` ou `?design=original` à n’importe quelle adresse du site. Le choix est mémorisé sur l’appareil (`localStorage`). Couleurs : fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage. Une fois la cliente décidée, mettre ses couleurs dans `:root` et supprimer `designs.html`.
 
-| Design | Couleurs | Particularités |
-| --- | --- | --- |
-| **Bordeaux** (l’original, par défaut) | crème & bordeaux | arches, titres Italiana |
-| **Moderne** | noir & blanc | titres linéaires (DM Sans), angles droits, photos en noir et blanc |
-| **Sauge** | vert sauge & lin | illustrations teintées vert, esprit nature |
-| **Nuit dorée** | noir & or | fond sombre, boutons dorés, illustrations bronze (rappel de l’affiche de l’offre) |
+## Offre exceptionnelle
 
-Le choix est mémorisé sur l’appareil du visiteur (`localStorage`) et suit sur toutes les pages. Les couleurs de chaque design sont des variables CSS en fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage pour éviter un flash. Pour garder un seul design une fois la cliente décidée, il suffira de mettre ses couleurs dans `:root` et de retirer le sélecteur.
+Une seule mise en avant : le bloc « 6 soins achetés, CHF 150.– offerts » sur l’accueil, après les soins à la une. Le détail s’ouvre en fenêtre uniquement à la demande (bouton « Voir le détail de l’offre », ligne discrète sur chaque fiche de soin et sur la page Tarifs). Pas d’ouverture automatique. Texte de la fenêtre : `dist/app.js` ; bloc de l’accueil : `dist/index.html`.
 
-## Offre exceptionnelle (pop-up)
+## Principes de mise en page (version allégée)
 
-Une fenêtre présente l’offre « 6 soins à CHF 150.–, CHF 150.– en produits personnalisés PAYOT offerts » 2,5 s après l’arrivée sur le site, une fois par visite (mémorisé dans le `sessionStorage` du navigateur, effacé à la fermeture de l’onglet). Ensuite, un bouton « ✳ Offre exceptionnelle » en bas à gauche permet de la rouvrir. Elle ne s’ouvre pas d’elle-même sur la page Réserver. Texte et comportement : fin de `dist/app.js` ; style : fin de `dist/style.css`.
+- Une action principale par page : « Réserver » (en-tête sur ordinateur, barre fixe sur mobile qui apparaît après le premier écran et se masque quand on descend).
+- Accueil : haut de page → avantages (une ligne) → univers de soins → soins à la une → offre → photo → contact.
+- Cartes de soins cliquables en entier (nom, une phrase, « dès CHF … ») ; formules, prix exacts et bouton Réserver sur la fiche du soin. Filtres sur la page Soins.
+- Pas de texte sous 11 px ; mentions décoratives (numéros, petites capitales) retirées.
 
 ## Modifier les soins, les prix ou les horaires
 
