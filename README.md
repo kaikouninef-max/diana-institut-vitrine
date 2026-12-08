@@ -51,6 +51,8 @@ Sécurité : mots de passe hachés (scrypt), session par cookie `HttpOnly` / `Sa
 
 ## Mise en ligne
 
+**GitHub Pages** : https://kaikouninef-max.github.io/diana-institut-vitrine/ — publié automatiquement à chaque `git push` sur `main` (workflow `.github/workflows/pages.yml`, qui lance `node build.mjs` puis publie `dist/`). Sur GitHub Pages, toutes les pages s’affichent, mais la réservation et l’espace institut sont indisponibles (pas de serveur) : la page Réserver invite à appeler l’institut.
+
 La réservation a besoin d’un serveur Node.js qui tourne en continu (VPS, Infomaniak, Render, Railway, Fly.io…). Un hébergement statique (le dossier `dist` seul) affichera le site, mais la réservation y sera indisponible : la page Réserver invite alors à appeler l’institut. Variables utiles : `PORT`, `HOST` (`0.0.0.0` sur un serveur), `DB_PATH`, `COOKIE_SECURE=1`.
 
 ## Contenu et sources
