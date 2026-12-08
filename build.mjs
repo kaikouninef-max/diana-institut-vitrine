@@ -196,7 +196,7 @@ function soinCard(s, base, i, idPrefix = 'f') {
   const min = Math.min(...s.options.map(o => o.price));
   const several = new Set(s.options.map(o => o.price)).size > 1;
   const shortest = Math.min(...s.options.map(o => o.minutes));
-  const duration = s.showDuration === false ? '' : (new Set(s.options.map(o => o.minutes)).size > 1 ? '' : ` · ${s.options[0].minutes} min`);
+  const duration = s.showDuration === false ? '' : (new Set(s.options.map(o => o.minutes)).size > 1 ? '' : `· ${s.options[0].minutes} min`);
   return `<article class="soin-card reveal" data-cat="${s.cat}" data-short="${shortest <= 45 ? 1 : 0}">
   <a class="soin-card-link" href="${url}">
     <span class="soin-card-image"><img src="${base}assets/soins/${s.slug}.svg" alt="" width="800" height="1000" loading="lazy"></span>

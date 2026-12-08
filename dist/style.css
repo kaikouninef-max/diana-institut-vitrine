@@ -170,3 +170,24 @@ html[data-theme=nuit] .offer-band .book-button{background:var(--accent);color:#1
   .designs-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){.soin-grid{gap:44px}.perks strong{font-size:12.5px}}
+/* Mobile : les soins en liste compacte (vignette · nom · prix) plutôt qu’en grandes cartes */
+@media(max-width:700px){
+  .soin-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .soin-card{border-bottom:1px solid var(--line)}
+  .soin-card-link{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:14px 0}
+  .soin-card-image{width:64px;aspect-ratio:.8;border-radius:var(--arch-card)}
+  .soin-card-image img{object-position:center 60%}
+  .soin-card-body{padding-top:0;min-width:0}
+  .soin-card h3{font-size:22px;line-height:1.15;margin:0 0 6px}
+  .soin-card-text{display:none}
+  .soin-card-price{border-top:0;padding-top:0;margin-top:0;font-size:13px;color:var(--muted)}
+  .soin-card-price small{font-size:12px}
+  .soin-card-arrow{font-size:15px;color:var(--ink)}
+  .motion-ready .soin-card.reveal{transform:none}
+  .soin-group{padding-top:44px;padding-bottom:10px}
+  .soin-group-head{display:block;margin-bottom:16px;padding-top:0;border-top:0}
+  .soin-group-head h2{font-size:34px}
+  .soin-group-head .body-copy{font-size:13px;margin-top:6px}
+  .featured .soin-grid,.related .soin-grid{margin-top:10px}
+  .related h2{margin-bottom:24px;font-size:40px}
+}
