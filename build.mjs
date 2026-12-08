@@ -147,6 +147,7 @@ function layout({ base = '', title, description, active, body, bodyClass = 'inne
   <meta property="og:type" content="website">
   <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${base}assets/italiana.ttf" as="font" type="font/ttf" crossorigin>
+  <script src="${base}theme.js"></script>
   <link rel="stylesheet" href="${base}style.css">
   <script src="${base}app.js" defer></script>${scripts.map(sc => `
   <script src="${base}${sc}" defer></script>`).join('')}

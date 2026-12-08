@@ -27,6 +27,19 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 | Réserver : soin, formule, calendrier, heure, coordonnées | `dist/reserver.html` |
 | Connexion et agenda de l’institut | `dist/admin/` |
 
+## Designs au choix
+
+Un bouton « Design » dans l’en-tête (et dans le menu mobile) permet de changer l’apparence du site, comme on changerait de langue :
+
+| Design | Couleurs | Particularités |
+| --- | --- | --- |
+| **Bordeaux** (l’original, par défaut) | crème & bordeaux | arches, titres Italiana |
+| **Moderne** | noir & blanc | titres linéaires (DM Sans), angles droits, photos en noir et blanc |
+| **Sauge** | vert sauge & lin | illustrations teintées vert, esprit nature |
+| **Nuit dorée** | noir & or | fond sombre, boutons dorés, illustrations bronze (rappel de l’affiche de l’offre) |
+
+Le choix est mémorisé sur l’appareil du visiteur (`localStorage`) et suit sur toutes les pages. Les couleurs de chaque design sont des variables CSS en fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage pour éviter un flash. Pour garder un seul design une fois la cliente décidée, il suffira de mettre ses couleurs dans `:root` et de retirer le sélecteur.
+
 ## Offre exceptionnelle (pop-up)
 
 Une fenêtre présente l’offre « 6 soins à CHF 150.–, CHF 150.– en produits personnalisés PAYOT offerts » 2,5 s après l’arrivée sur le site, une fois par visite (mémorisé dans le `sessionStorage` du navigateur, effacé à la fermeture de l’onglet). Ensuite, un bouton « ✳ Offre exceptionnelle » en bas à gauche permet de la rouvrir. Elle ne s’ouvre pas d’elle-même sur la page Réserver. Texte et comportement : fin de `dist/app.js` ; style : fin de `dist/style.css`.
