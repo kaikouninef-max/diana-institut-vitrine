@@ -220,3 +220,18 @@ html[data-theme=sauge]{--em-color:#5d7148}html[data-theme=nuit]{--em-color:var(-
   .tarif-book{min-height:38px;display:inline-flex;align-items:center;font-size:11px}
   .hero-ctas .round-link.round-link{width:fit-content}
 }
+/* Mobile : tous les boutons des blocs ont la même taille (pleine largeur, 52 px de haut) */
+@media(max-width:800px){
+  .book-button,.book-button.hero-book,.text-link.text-link,.round-link.round-link,.light-link.light-link,.offer-band-more.offer-band-more,.hero-ctas .round-link.round-link{width:100%;max-width:100%;min-height:52px;padding:0 18px;box-sizing:border-box;font-size:14px;gap:16px;justify-content:space-between}
+  .hero-ctas{flex-direction:column;align-items:stretch;gap:12px;width:100%}
+  .treatment-detail .text-link.text-link{max-width:100%}
+  .pause-content{width:100%;padding:0 var(--gutter)}
+  .tarif-book{min-height:40px}
+}
+/* Neutre : lin, grège et taupe, anthracite chaud — sobre et intemporel */
+html[data-theme=neutre]{--paper:#f6f3ee;--ink:#3a3531;--wine:#3a3531;--wine-dark:#22201d;--muted:#7a736b;--line:#3a35312b;--accent:#a39482;--surface:#ece6de;--soft:#faf8f5;--placeholder:#e3ddd4;--photo-bg:#8a7f73;--band:#e9e2d8;--on-band:#3a3531;--band-soft:#7a736b;--band-dim:#b5aa9c;--band-accent:#8a7a67;--band-mark:#a39482;--em-color:#8a7a67;--img-filter:saturate(.35) sepia(.12);--art-filter:grayscale(.85) sepia(.3) brightness(1.04) contrast(.95)}
+html[data-theme=neutre] .offer-band .book-button{background:var(--ink);color:var(--paper)}html[data-theme=neutre] .offer-band .book-button:hover{background:var(--wine-dark)}
+html[data-theme=neutre] .hero-seal,html[data-theme=neutre] .offer-seal{background:var(--ink);color:var(--paper)}html[data-theme=neutre] .hero-seal text{fill:var(--paper)}
+html[data-theme=neutre] .footer{background:#3a3531;color:#f6f3ee}html[data-theme=neutre] .footer .footer-wordmark>span{color:#a39482}html[data-theme=neutre] .back-top{border-color:#f6f3ee55}html[data-theme=neutre] .back-top:hover{background:#f6f3ee;color:#3a3531}html[data-theme=neutre] .footer-bottom{border-top-color:#f6f3ee33}html[data-theme=neutre] .footer-bottom button{color:#f6f3ee}
+.design-neutre .design-preview span:first-child{background:#f6f3ee;box-shadow:inset 0 0 0 1px #0001}.design-neutre .design-preview span:last-child{background:#a39482}
+.designs-grid{grid-template-columns:repeat(5,1fr)}@media(max-width:1100px){.designs-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:800px){.designs-grid{grid-template-columns:1fr 1fr}}

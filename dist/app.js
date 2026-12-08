@@ -209,6 +209,7 @@ if (year) year.textContent = new Date().getFullYear();
   if (!header) return;
   const THEMES = [
     { id: 'original', name: 'Bordeaux', desc: 'L’original · crème & bordeaux', a: '#f5f1e9', b: '#53212e' },
+    { id: 'neutre', name: 'Neutre', desc: 'Lin, grège & taupe', a: '#f6f3ee', b: '#a39482' },
     { id: 'moderne', name: 'Moderne', desc: 'Noir & blanc', a: '#ffffff', b: '#0b0b0b' },
     { id: 'sauge', name: 'Sauge', desc: 'Vert sauge & lin', a: '#f2f0e8', b: '#3e5141' },
     { id: 'nuit', name: 'Nuit dorée', desc: 'Noir & or', a: '#15130f', b: '#c9a45c' },
@@ -255,8 +256,8 @@ if (year) year.textContent = new Date().getFullYear();
   document.addEventListener('click', e => { if (!wrap.contains(e.target)) toggle(false); });
   menu.addEventListener('keydown', e => {
     const i = options.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); options[(i + 1) % 4].focus(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); options[(i + 3) % 4].focus(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); options[(i + 1) % THEMES.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); options[(i + THEMES.length - 1) % THEMES.length].focus(); }
     if (e.key === 'Escape') { toggle(false); btn.focus(); }
   });
 

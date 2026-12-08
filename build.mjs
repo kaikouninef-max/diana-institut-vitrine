@@ -329,6 +329,7 @@ function offerBand(base) {
 function designsPage() {
   const designs = [
     ['original', 'Bordeaux', 'L’original : crème et bordeaux, titres Italiana, arches.', '#f5f1e9', '#53212e'],
+    ['neutre', 'Neutre', 'Lin, grège et taupe, anthracite chaud : sobre et intemporel.', '#f6f3ee', '#a39482'],
     ['moderne', 'Moderne', 'Noir et blanc, titres linéaires, angles droits, photos en noir et blanc.', '#ffffff', '#0b0b0b'],
     ['sauge', 'Sauge', 'Vert sauge et lin, esprit nature et douceur.', '#f2f0e8', '#3e5141'],
     ['nuit', 'Nuit dorée', 'Fond sombre et or, esprit luxe, rappel de l’affiche de l’offre.', '#15130f', '#c9a45c'],
