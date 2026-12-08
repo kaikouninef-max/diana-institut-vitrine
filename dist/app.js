@@ -69,7 +69,7 @@ if (menuButton && mobileNav) {
 // Accordéon des univers (accueil) avec galerie
 const treatments = $$('.treatment');
 const photos = $$('[data-treatment-image]');
-const labels = ['LE VISAGE', 'LA PEAU', 'LE CORPS'];
+const labels = ['LE VISAGE', 'L’ÉPILATION', 'LE CORPS'];
 treatments.forEach((treatment, index) => treatment.querySelector('button').addEventListener('click', () => {
   const wasActive = treatment.classList.contains('active');
   treatments.forEach(item => { const active = item === treatment && !wasActive; item.classList.toggle('active', active); item.querySelector('button').setAttribute('aria-expanded', String(active)); item.querySelector('.treatment-detail').inert = !active; });
@@ -141,11 +141,11 @@ if (year) year.textContent = new Date().getFullYear();
     deal.append('À l’achat de ', el('strong', '', '6 soins à CHF 150.–'), el('span', 'offer-total', 'soit CHF 900.–'));
     const gift = el('div', 'offer-gift');
     const price = el('p', 'offer-price'); price.append(el('small', '', 'CHF'), ' 150.–');
-    gift.append(el('p', 'offer-gift-label', 'Nous vous offrons'), price, el('p', 'offer-gift-text', 'en produits personnalisés PAYOT'));
+    gift.append(el('p', 'offer-gift-label', 'Nous vous offrons'), price, el('p', 'offer-gift-text', 'de produits PAYOT choisis pour votre peau'));
     const perks = el('p', 'offer-perks', 'Diagnostic offert · Routine sur mesure · Visage & corps');
-    const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Réserver mon premier soin ', el('span', '', '↗'));
+    const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Réserver avec l’offre ', el('span', '', '↗'));
     cta.lastChild.setAttribute('aria-hidden', 'true');
-    body.append(title, deal, gift, perks, cta, el('p', 'offer-note', 'Sur rendez-vous uniquement · 021 323 94 43'));
+    body.append(title, deal, gift, perks, cta, el('p', 'offer-note', 'Conditions détaillées et soins concernés : renseignez-vous à l’institut · 021 323 94 43'));
     dialog.append(close, visual, body);
     document.body.append(dialog);
     const shut = () => dialog.close();
@@ -278,4 +278,13 @@ if (year) year.textContent = new Date().getFullYear();
     box.append(row); mobileNav.append(box);
   }
   apply(current());
+})();
+
+// Guide « Quel soin pour ma peau ? » : ouvert automatiquement depuis un lien #guide
+(() => {
+  const guide = document.getElementById('guide');
+  if (!guide) return;
+  const openIfHash = () => { if (location.hash === '#guide') { guide.open = true; guide.scrollIntoView({ block: 'start' }); } };
+  openIfHash();
+  window.addEventListener('hashchange', openIfHash);
 })();

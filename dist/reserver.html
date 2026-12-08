@@ -12,8 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/italiana.ttf" as="font" type="font/ttf" crossorigin>
   <script src="theme.js?v=246a1f32"></script>
-  <link rel="stylesheet" href="style.css?v=3b41f909">
-  <script src="app.js?v=729f6af9" defer></script>
+  <link rel="stylesheet" href="style.css?v=8ba2d756">
+  <script src="app.js?v=fbaa530c" defer></script>
   <script src="booking.js?v=bc4f1b0d" defer></script>
 </head>
 <body class="inner">
@@ -22,14 +22,14 @@
   <header class="header" id="header">
     <a class="brand" href="index.html" aria-label="Diana, accueil"><span>diana<span class="brand-dot">.</span></span><small>INSTITUT DE BEAUTÉ</small></a>
     <nav class="desktop-nav" aria-label="Navigation principale"><a href="histoire.html">Notre histoire</a><a href="soins.html">Les soins</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></nav>
-    <a class="header-cta" href="reserver.html">Réserver un soin <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="reserver.html">Réserver <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation mobile" inert><a href="index.html">Accueil <span>00</span></a><a href="histoire.html">Notre histoire <span>01</span></a><a href="soins.html">Les soins <span>02</span></a><a href="tarifs.html">Tarifs <span>03</span></a><a href="contact.html">Contact <span>04</span></a><a href="reserver.html">Réserver <span>05</span></a><a class="mobile-phone" href="tel:+41213239443">021 323 94 43 ↗</a></nav>
   <main id="contenu">
     <section class="booking section-pad" aria-labelledby="page-title">
       <div class="section-label reveal"><span>RÉSERVER — EN LIGNE</span><span>SUR RENDEZ-VOUS UNIQUEMENT</span></div>
-      <div class="page-hero-grid booking-intro"><h1 id="page-title" class="reveal">Réserver<br>votre <em>instant.</em></h1><p class="body-copy reveal">Choisissez votre soin, le jour puis l’heure :<br>votre rendez-vous est enregistré immédiatement.<br>Une question ? <a class="inline-link" href="tel:+41213239443">021 323 94 43</a></p></div>
+      <div class="page-hero-grid booking-intro"><h1 id="page-title" class="reveal">Réserver<br>votre <em>instant.</em></h1><p class="body-copy reveal">Choisissez votre soin, le jour, puis l’heure.<br>Une question ? <a class="inline-link" href="tel:+41213239443">021 323 94 43</a></p></div>
       <p class="booking-offline" id="booking-offline" role="alert" hidden>La réservation en ligne est momentanément indisponible. Appelez l’institut au <a href="tel:+41213239443">021 323 94 43</a> : l’équipe vous propose un créneau.</p>
       <form class="booking-grid" id="booking-form" novalidate>
         <div class="booking-steps">
@@ -57,7 +57,7 @@
               <div class="field"><label for="b-phone">Téléphone *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required></div>
             </div>
             <div class="field"><label for="b-email">E-mail <span class="optional">(facultatif)</span></label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254"></div>
-            <div class="field"><label for="b-note">Un mot pour l’institut <span class="optional">(facultatif)</span></label><textarea id="b-note" name="note" rows="3" maxlength="500" placeholder="Peau sensible, allergie, première visite…"></textarea></div>
+            <div class="field"><label for="b-note">Un mot pour l’institut <span class="optional">(facultatif)</span></label><textarea id="b-note" name="note" rows="3" maxlength="500" placeholder="Grossesse, allergie, peau sensible, première visite…"></textarea></div>
             <div class="hp" aria-hidden="true"><label for="b-website">Ne pas remplir</label><input id="b-website" name="website" tabindex="-1" autocomplete="off"></div>
             <label class="check"><input type="checkbox" name="accept" id="b-accept" required><span>J’ai noté que toute annulation doit se faire au moins 48 h avant le rendez-vous, sinon le soin est dû.</span></label>
           </fieldset>
