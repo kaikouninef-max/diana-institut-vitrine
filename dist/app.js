@@ -1,3 +1,5 @@
+const STAR_NS = 'http://www.w3.org/2000/svg';
+function starIcon() { const svg = document.createElementNS(STAR_NS, 'svg'); svg.setAttribute('class', 'star'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); const p = document.createElementNS(STAR_NS, 'path'); p.setAttribute('d', 'M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4'); svg.append(p); return svg; }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -5,7 +7,7 @@ const header = $('.header');
 const progress = $('.reading-progress');
 const hero = $('.hero');
 const heroPortrait = $('.hero-portrait');
-const seal = $('.hero-seal svg');
+const seal = $('.hero-seal>svg');
 const parallaxImages = $$('[data-parallax]');
 
 // Phrases qui s’éclairent mot à mot
@@ -122,7 +124,7 @@ if (year) year.textContent = new Date().getFullYear();
   const visual = el('div', 'offer-visual');
   const img = el('img'); img.src = base + 'assets/beauty.jpg'; img.alt = ''; img.width = 1800; img.height = 2697;
   visual.append(img);
-  const seal = el('span', 'offer-seal', '✳'); seal.setAttribute('aria-hidden', 'true');
+  const seal = el('span', 'offer-seal'); seal.append(starIcon()); seal.setAttribute('aria-hidden', 'true');
   const body = el('div', 'offer-body');
   const title = el('h2'); title.id = 'offer-title'; title.append('Offre ', el('em', '', 'exceptionnelle.'));
   const deal = el('p', 'offer-deal');
@@ -131,7 +133,7 @@ if (year) year.textContent = new Date().getFullYear();
   const price = el('p', 'offer-price'); price.append(el('small', '', 'CHF'), ' 150.–');
   gift.append(el('p', 'eyebrow', 'NOUS VOUS OFFRONS'), price, el('p', 'offer-gift-text', 'en produits personnalisés PAYOT'));
   const perks = el('ul', 'offer-perks');
-  ['Diagnostic offert', 'Routine sur mesure', 'Visage & corps'].forEach(t => { const li = el('li'); li.append(el('span', '', '✳'), t); perks.append(li); });
+  ['Diagnostic offert', 'Routine sur mesure', 'Visage & corps'].forEach(t => { const li = el('li'); const sp = el('span'); sp.append(starIcon()); li.append(sp, t); perks.append(li); });
   const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Profiter de l’offre ', el('span', '', '↗'));
   cta.lastChild.setAttribute('aria-hidden', 'true');
   const tel = el('a', 'text-link'); tel.href = 'tel:+41213239443'; tel.append('Ou par téléphone · 021 323 94 43 ', el('span', '', '↗'));
@@ -140,7 +142,7 @@ if (year) year.textContent = new Date().getFullYear();
 
   const pill = el('button', 'offer-pill');
   pill.type = 'button';
-  pill.append(el('span', '', '✳'), 'Offre exceptionnelle');
+  const ps = el('span'); ps.append(starIcon()); pill.append(ps, 'Offre exceptionnelle');
   pill.firstChild.setAttribute('aria-hidden', 'true');
   document.body.append(dialog, pill);
 

@@ -98,7 +98,7 @@
     const box = q('#unseen');
     box.hidden = !n;
     box.textContent = '';
-    if (n) box.append(h('span', {}, `✳ ${n} nouvelle${n > 1 ? 's' : ''} réservation${n > 1 ? 's' : ''} en ligne`), h('button', { type: 'button', class: 'ghost-button', onclick: async () => { await api('/api/admin/bookings/seen', { method: 'POST', body: '{}' }); load(); } }, 'Tout marquer comme vu'));
+    if (n) box.append(h('span', {}, `${n} nouvelle${n > 1 ? 's' : ''} réservation${n > 1 ? 's' : ''} en ligne`), h('button', { type: 'button', class: 'ghost-button', onclick: async () => { await api('/api/admin/bookings/seen', { method: 'POST', body: '{}' }); load(); } }, 'Tout marquer comme vu'));
   }
 
   function renderStats() {

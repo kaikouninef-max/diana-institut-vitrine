@@ -230,7 +230,7 @@ function soinPage(s) {
   const body = `    <section class="soin-detail section-pad" aria-labelledby="page-title">
       <nav class="breadcrumb reveal" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><a href="../soins.html">Les soins</a><span aria-hidden="true">/</span><a href="../soins.html#${c.id}">${esc(c.name)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.name)}</span></nav>
       <div class="soin-detail-grid">
-        <div class="soin-detail-visual reveal"><div class="image-arch"><img src="../assets/soins/${s.slug}.svg" alt="Illustration du soin ${esc(s.name)}" width="800" height="1000"></div><div class="image-star" aria-hidden="true">✳</div></div>
+        <div class="soin-detail-visual reveal"><div class="image-arch"><img src="../assets/soins/${s.slug}.svg" alt="Illustration du soin ${esc(s.name)}" width="800" height="1000"></div><div class="image-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></div></div>
         <div class="soin-detail-copy">
           <p class="eyebrow reveal">${c.label}</p>
           <h1 id="page-title" class="reveal">${esc(s.name)}</h1>
@@ -258,7 +258,7 @@ function tarifsPage() {
 ${categories.map((c, ci) => `      <div class="tarif-cat reveal" id="tarifs-${c.id}"><div class="tarif-cat-head"><span class="treatment-number">${pad(ci + 1)}</span><h2>${esc(c.name)}</h2></div>
 ${soins.filter(s => s.cat === c.id).map(s => `        <div class="tarif-soin"><h3><a href="soins/${s.slug}.html">${esc(s.name)} <span aria-hidden="true">↗</span></a></h3><ul>${s.options.map(o => `<li><span>${esc(o.label)}</span><span class="dots" aria-hidden="true"></span><span class="tarif-duration">${dur(s, o)}</span><strong>CHF ${chf(o.price)}</strong></li>`).join('')}</ul></div>`).join('\n')}
       </div>`).join('\n')}
-      <ul class="tarif-notes reveal">${notes.map(n => `<li><span aria-hidden="true">✳</span>${esc(n)}</li>`).join('')}</ul>
+      <ul class="tarif-notes reveal">${notes.map(n => `<li><span aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span>${esc(n)}</li>`).join('')}</ul>
       <p class="treatment-note">Prix en CHF. Les tarifs peuvent évoluer : la prestation et le prix vous sont confirmés lors de la prise de rendez-vous.</p>
     </section>
 ${ctaBand('')}`;
@@ -278,14 +278,14 @@ function histoirePage() {
       <article class="chapter chapter-reverse reveal"><span class="chapter-num">02</span><div><h2>Le soin<br><em>par l’écoute.</em></h2><p class="body-copy">Chez Diana, tout commence par une conversation. Comprendre votre peau, vos habitudes, vos envies du moment : c’est ainsi que se construit le soin juste. Pas de protocole imposé, mais une attention sincère portée à chaque personne qui pousse la porte.</p></div><div class="chapter-image"><div class="image-arch"><img src="assets/beauty.jpg" alt="Un geste délicat, quelques gouttes de sérum dans le creux de la main" width="1800" height="2697" loading="lazy"></div></div></article>
       <article class="chapter reveal"><span class="chapter-num">03</span><div><h2>Ambassadrice<br><em>PAYOT Paris.</em></h2><p class="body-copy">Ambassadrice PAYOT Paris, l’institut a choisi une maison qui place le geste au cœur du soin. Rituels visage, soins du corps, épilation à la cire : des protocoles précis, pour une clientèle fidèle qui revient chercher la même qualité d’attention, visite après visite.</p></div><div class="chapter-image"><div class="image-arch"><img src="assets/soins/le-rituel-signature.svg" alt="" width="800" height="1000" loading="lazy"></div></div></article>
     </section>
-    <section class="manifesto" aria-label="Notre philosophie"><p class="eyebrow reveal">CE QUI NOUS GUIDE</p><p class="manifesto-text" data-word-reveal>Prendre soin, c’est d’abord prendre le temps.</p><span class="manifesto-star" aria-hidden="true">✳</span></section>
+    <section class="manifesto" aria-label="Notre philosophie"><p class="eyebrow reveal">CE QUI NOUS GUIDE</p><p class="manifesto-text" data-word-reveal>Prendre soin, c’est d’abord prendre le temps.</p><span class="manifesto-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span></section>
     <section class="values section-pad" aria-labelledby="values-title">
       <div class="section-label reveal"><span>NOS VALEURS</span><span>TROIS MOTS, UNE MANIÈRE DE FAIRE</span></div>
       <h2 id="values-title" class="reveal">Ce qui fait<br><em>Diana.</em></h2>
       <div class="values-grid">
-        <article class="value reveal"><span class="value-star" aria-hidden="true">✳</span><h3>L’écoute</h3><p class="body-copy">Chaque soin commence par un échange. Vos envies, votre peau, votre rythme guident nos gestes.</p></article>
-        <article class="value reveal"><span class="value-star" aria-hidden="true">✳</span><h3>La précision</h3><p class="body-copy">Une ligne de sourcils, une épilation nette, un teint lumineux : la beauté se joue dans les détails.</p></article>
-        <article class="value reveal"><span class="value-star" aria-hidden="true">✳</span><h3>La douceur</h3><p class="body-copy">Un lieu calme, des gestes délicats et des produits choisis pour respecter la peau.</p></article>
+        <article class="value reveal"><span class="value-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><h3>L’écoute</h3><p class="body-copy">Chaque soin commence par un échange. Vos envies, votre peau, votre rythme guident nos gestes.</p></article>
+        <article class="value reveal"><span class="value-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><h3>La précision</h3><p class="body-copy">Une ligne de sourcils, une épilation nette, un teint lumineux : la beauté se joue dans les détails.</p></article>
+        <article class="value reveal"><span class="value-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><h3>La douceur</h3><p class="body-copy">Un lieu calme, des gestes délicats et des produits choisis pour respecter la peau.</p></article>
       </div>
     </section>
 ${ctaBand('')}`;
@@ -363,12 +363,12 @@ function reserverPage() {
           <p class="summary-price"><small>CHF</small> <span id="s-price">—</span></p>
           <p class="form-error" id="booking-error" role="alert"></p>
           <button class="book-button" type="submit" id="booking-submit">Confirmer la réservation <span aria-hidden="true">↗</span></button>
-          <ul class="summary-notes">${notes.slice(0, 2).concat(notes[3]).map(n => `<li>✳ ${esc(n)}</li>`).join('')}</ul>
+          <ul class="summary-notes">${notes.slice(0, 2).concat(notes[3]).map(n => `<li><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>${esc(n)}</li>`).join('')}</ul>
           <p class="summary-address">Place Saint-François 6, 1003 Lausanne</p>
         </aside>
       </form>
       <div class="booking-success" id="booking-success" tabindex="-1" hidden>
-        <span class="value-star" aria-hidden="true">✳</span>
+        <span class="value-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span>
         <p class="eyebrow">RÉSERVATION ENREGISTRÉE</p>
         <h2>Merci, à très<br><em>bientôt.</em></h2>
         <p class="large-copy" id="success-text"></p>
