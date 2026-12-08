@@ -196,3 +196,6 @@ html[data-theme=nuit] .offer-band .book-button{background:var(--accent);color:#1
 .offer-band em,.manifesto em{color:var(--band-accent)}.pause-content em,.booking-success em{color:inherit}.offer-dialog em{color:var(--em-color)}
 html[data-theme=moderne]{--em-color:var(--ink)}html[data-theme=moderne] em{font-weight:300;font-style:normal}
 html[data-theme=sauge]{--em-color:#5d7148}html[data-theme=nuit]{--em-color:var(--accent)}
+/* Lien « Notre histoire » : sous la liste des univers sur mobile, à côté du titre sur ordinateur */
+.story-link-mobile{display:none}
+@media(max-width:800px){.treatments-intro .text-link{display:none}.story-link-mobile{display:flex;max-width:none;margin-top:26px}}
