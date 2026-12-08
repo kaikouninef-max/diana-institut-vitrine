@@ -10,8 +10,11 @@ const heroPortrait = $('.hero-portrait');
 const seal = $('.hero-seal>svg');
 const parallaxImages = $$('[data-parallax]');
 
-// Phrases qui s’éclairent mot à mot
-const wordBlocks = $$('[data-word-reveal]').map(block => {
+// Phrases qui s’éclairent mot à mot (ordinateur uniquement).
+// Sur téléphone / tablette (iPhone notamment), la citation s’affiche entière avec un simple fondu.
+const touchDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+if (touchDevice) $$('[data-word-reveal]').forEach(b => b.classList.add('reveal', 'manifesto-static'));
+const wordBlocks = (touchDevice ? [] : $$('[data-word-reveal]')).map(block => {
   const words = block.textContent.trim().split(/\s+/);
   block.textContent = '';
   words.forEach(word => { const span = document.createElement('span'); span.textContent = word + ' '; block.append(span); });
@@ -142,7 +145,13 @@ if (year) year.textContent = new Date().getFullYear();
 
   const pill = el('button', 'offer-pill');
   pill.type = 'button';
-  const ps = el('span'); ps.append(starIcon()); pill.append(ps, 'Offre exceptionnelle');
+  // Icône cadeau dessinée, taille fixée en attributs (rendu identique sur Safari / iPhone)
+  const giftIcon = document.createElementNS(STAR_NS, 'svg');
+  [['class', 'gift-icon'], ['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true'], ['focusable', 'false'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([k, v]) => giftIcon.setAttribute(k, v));
+  ['M3.5 8.5h17v4h-17z', 'M5 12.5v8h14v-8', 'M12 8.5v12', 'M12 8.5C10.5 5 7 4.2 6.6 6.2 6.3 7.8 9 8.5 12 8.5', 'M12 8.5c1.5-3.5 5-4.3 5.4-2.3.3 1.6-2.4 2.3-5.4 2.3'].forEach(d => { const p = document.createElementNS(STAR_NS, 'path'); p.setAttribute('d', d); giftIcon.append(p); });
+  const label = el('span', 'offer-pill-text');
+  label.append('Offre exceptionnelle', el('small', '', 'CHF 150.– de produits offerts'));
+  pill.append(giftIcon, label);
   pill.firstChild.setAttribute('aria-hidden', 'true');
   document.body.append(dialog, pill);
 
@@ -153,6 +162,33 @@ if (year) year.textContent = new Date().getFullYear();
   cta.addEventListener('click', () => { try { sessionStorage.setItem(KEY, '1'); } catch {} });
   dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); });
   pill.addEventListener('click', open);
+  document.querySelectorAll('[data-open-offer]').forEach(b => b.addEventListener('click', open));
+
+  // Barre fixe en bas de l’écran sur mobile : offre · réserver · appeler
+  if (!onBooking) {
+    const bar = el('nav', 'mobile-cta');
+    bar.setAttribute('aria-label', 'Réserver');
+    const offerBtn = el('button', 'mobile-cta-offer');
+    offerBtn.type = 'button'; offerBtn.setAttribute('aria-label', 'Voir l’offre exceptionnelle');
+    offerBtn.append(giftIcon.cloneNode(true), el('span', '', 'Offre'));
+    offerBtn.addEventListener('click', open);
+    const book = el('a', 'mobile-cta-book'); book.href = base + 'reserver.html';
+    book.append('Réserver un soin ', el('span', '', '↗'));
+    const call = el('a', 'mobile-cta-call'); call.href = 'tel:+41213239443'; call.setAttribute('aria-label', 'Appeler l’institut au 021 323 94 43');
+    const phone = document.createElementNS(STAR_NS, 'svg');
+    [['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([k, v]) => phone.setAttribute(k, v));
+    const pp = document.createElementNS(STAR_NS, 'path');
+    pp.setAttribute('d', 'M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z');
+    phone.append(pp); call.append(phone);
+    bar.append(offerBtn, book, call);
+    document.body.append(bar);
+    document.body.classList.add('has-mobile-cta');
+    // Sur l’accueil, la barre apparaît dès qu’on quitte le haut de page ; ailleurs, tout de suite
+    const isHome = !!document.querySelector('.hero');
+    const showBar = () => document.body.classList.toggle('cta-visible', !isHome || window.scrollY > 250);
+    window.addEventListener('scroll', showBar, { passive: true });
+    showBar();
+  }
 
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === '1'; } catch {}

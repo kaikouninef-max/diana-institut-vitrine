@@ -13,9 +13,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/italiana.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/portrait.jpg" as="image">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <script src="theme.js?v=07b317ac"></script>
+  <link rel="stylesheet" href="style.css?v=38c7d1ea">
+  <script src="app.js?v=97eebdde" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -32,13 +32,15 @@
       <div class="hero-copy">
         <p class="eyebrow hero-enter"><span class="tiny-star" aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span> LAUSANNE · PLACE SAINT-FRANÇOIS</p>
         <h1 id="hero-title"><span class="line"><span>L’art de</span></span><span class="line"><span>prendre soin</span></span><span class="line"><span>de <em>vous.</em></span></span></h1>
-        <p class="hero-description hero-enter">Le temps d’un soin, le monde peut attendre.<br>Bienvenue dans votre parenthèse beauté.</p>
-        <a class="round-link hero-enter" href="#soins"><span class="round-arrow" aria-hidden="true">↗</span><span>Découvrir les soins</span></a>
+        <p class="hero-description hero-enter">Le temps d’un soin, le monde peut attendre.<br>Rituels visage &amp; corps PAYOT, au cœur de Lausanne.</p>
+        <div class="hero-ctas hero-enter"><a class="book-button hero-book" href="reserver.html">Réserver un soin <span aria-hidden="true">↗</span></a><a class="round-link" href="soins.html"><span class="round-arrow" aria-hidden="true">↗</span><span>Voir les soins &amp; prix</span></a></div><p class="hero-trust hero-enter"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>Ambassadrice PAYOT Paris · Bilan de peau offert · Réservation en ligne</p>
         <div class="hero-bottom hero-enter"><span>VOTRE BEAUTÉ. VOTRE INSTANT.</span><a href="#philosophie">DÉFILER <span aria-hidden="true">↓</span></a></div>
       </div>
       <div class="hero-visual"><img class="hero-portrait" src="assets/portrait.jpg" alt="Portrait de beauté à la lumière douce, peau naturelle et lumineuse" width="1600" height="2000" fetchpriority="high"><div class="hero-image-caption"><span>LA BEAUTÉ, SIMPLEMENT.</span><span>01 / DIANA</span></div></div>
       <a class="hero-seal" href="#philosophie" aria-label="Découvrir l’esprit Diana"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="seal-path" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#seal-path">UN INSTANT POUR SOI · AU CŒUR DE LAUSANNE · </textPath></text></svg><span aria-hidden="true"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span></a>
     </section>
+
+    <section class="perks" aria-label="Les avantages de l’institut"><ul><li class="reveal"><span class="perk-icon"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><strong>Bilan de peau offert</strong><span>À chaque rendez-vous, pour choisir le soin juste.</span></li><li class="reveal"><span class="perk-icon"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><strong>Ambassadrice PAYOT Paris</strong><span>Des rituels et des produits d’exception.</span></li><li class="reveal"><span class="perk-icon"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><strong>−10 % sur les produits PAYOT</strong><span>Le jour de votre soin, pour prolonger les effets.</span></li><li class="reveal"><span class="perk-icon"><svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg></span><strong>Paiement en 3× sans frais</strong><span>Dès CHF 500, pour vos cures et vos forfaits.</span></li></ul></section>
 
     <section class="philosophy section-pad" id="philosophie" aria-labelledby="philosophy-title">
       <div class="section-label reveal"><span>01 — L’ESPRIT DIANA</span><span>LA BEAUTÉ COMMENCE PAR L’ÉCOUTE</span></div>
@@ -63,6 +65,8 @@
         </div>
       </div>
     </section>
+
+    <section class="offer-band section-pad" aria-labelledby="offer-band-title"><div class="offer-band-inner reveal"><div class="offer-band-copy"><p class="eyebrow">OFFRE EXCEPTIONNELLE · AMBASSADRICE PAYOT PARIS</p><h2 id="offer-band-title">6 soins achetés,<br><em>CHF 150.– offerts.</em></h2><p class="body-copy">Pour l’achat de 6 soins à CHF 150.– (soit CHF 900.–), l’institut vous offre CHF 150.– en produits personnalisés PAYOT. Diagnostic offert, routine sur mesure, visage &amp; corps.</p></div><div class="offer-band-cta"><p class="offer-band-price"><small>CHF</small> 150.–<span>en produits offerts</span></p><a class="book-button" href="reserver.html">Profiter de l’offre <span aria-hidden="true">↗</span></a><button class="text-link offer-band-more" type="button" data-open-offer>Voir le détail de l’offre <span aria-hidden="true">↗</span></button></div></div></section>
 
     <!-- featured:start -->
     <section class="featured section-pad" aria-labelledby="featured-title"><div class="section-label reveal"><span>03 — LA CARTE</span><span>UN SOIN, PLUSIEURS FORMULES</span></div><div class="treatments-heading"><h2 id="featured-title" class="reveal">Choisir<br>son <em>instant.</em></h2><a class="round-link reveal" href="soins.html"><span class="round-arrow" aria-hidden="true">↗</span><span>Voir tous les soins</span></a></div><div class="soin-grid"><article class="soin-card reveal">
