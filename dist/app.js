@@ -202,3 +202,79 @@ if (year) year.textContent = new Date().getFullYear();
     if (status) status.textContent = `${shown} soin${shown > 1 ? 's' : ''}`;
   });
 })();
+
+// Sélecteur de design (comme un choix de langue) : 4 thèmes, mémorisés sur l’appareil
+(() => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const THEMES = [
+    { id: 'original', name: 'Bordeaux', desc: 'L’original · crème & bordeaux', a: '#f5f1e9', b: '#53212e' },
+    { id: 'moderne', name: 'Moderne', desc: 'Noir & blanc', a: '#ffffff', b: '#0b0b0b' },
+    { id: 'sauge', name: 'Sauge', desc: 'Vert sauge & lin', a: '#f2f0e8', b: '#3e5141' },
+    { id: 'nuit', name: 'Nuit dorée', desc: 'Noir & or', a: '#15130f', b: '#c9a45c' },
+  ];
+  const root = document.documentElement;
+  const current = () => root.getAttribute('data-theme') || 'original';
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const swatch = t => { const s = mk('span', 'swatch'); s.style.setProperty('--a', t.a); s.style.setProperty('--b', t.b); s.setAttribute('aria-hidden', 'true'); return s; };
+  const options = [];
+
+  const wrap = mk('div', 'theme-switch');
+  const btn = mk('button', 'theme-btn');
+  btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Changer le design du site');
+  const btnSwatch = swatch(THEMES.find(t => t.id === current()) || THEMES[0]);
+  const chev = mk('span', 'chev', '▾'); chev.setAttribute('aria-hidden', 'true');
+  btn.append(btnSwatch, mk('span', 'label', 'Design'), chev);
+  const menu = mk('div', 'theme-menu');
+  menu.setAttribute('role', 'menu');
+  menu.append(mk('p', '', 'Choisir le design'));
+
+  function apply(id) {
+    if (id === 'original') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', id);
+    try { localStorage.setItem('diana-theme', id); } catch {}
+    const t = THEMES.find(x => x.id === id);
+    btnSwatch.style.setProperty('--a', t.a); btnSwatch.style.setProperty('--b', t.b);
+    options.forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === id)));
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim());
+  }
+  function toggle(open) { wrap.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); if (open) (menu.querySelector('[aria-checked=true]') || options[0]).focus(); }
+
+  THEMES.forEach(t => {
+    const o = mk('button', 'theme-option');
+    o.type = 'button'; o.dataset.theme = t.id; o.setAttribute('role', 'menuitemradio');
+    const txt = mk('span'); txt.append(t.name, mk('small', '', t.desc));
+    const check = mk('span', 'check', '✓'); check.setAttribute('aria-hidden', 'true');
+    o.append(swatch(t), txt, check);
+    o.addEventListener('click', () => { apply(t.id); toggle(false); btn.focus(); });
+    menu.append(o); options.push(o);
+  });
+  wrap.append(btn, menu);
+  header.insertBefore(wrap, header.querySelector('.header-cta'));
+  btn.addEventListener('click', () => toggle(!wrap.classList.contains('open')));
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) toggle(false); });
+  menu.addEventListener('keydown', e => {
+    const i = options.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); options[(i + 1) % 4].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); options[(i + 3) % 4].focus(); }
+    if (e.key === 'Escape') { toggle(false); btn.focus(); }
+  });
+
+  // Version du menu mobile
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav) {
+    const box = mk('div', 'mobile-themes');
+    box.append(mk('p', '', 'Design du site'));
+    const row = mk('div');
+    row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Design du site');
+    THEMES.forEach(t => {
+      const o = mk('button');
+      o.type = 'button'; o.dataset.theme = t.id; o.setAttribute('role', 'radio');
+      o.append(swatch(t), t.name);
+      o.addEventListener('click', () => apply(t.id));
+      row.append(o); options.push(o);
+    });
+    box.append(row); mobileNav.append(box);
+  }
+  apply(current());
+})();

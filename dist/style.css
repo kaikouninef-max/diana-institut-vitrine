@@ -199,3 +199,4 @@ html[data-theme=sauge]{--em-color:#5d7148}html[data-theme=nuit]{--em-color:var(-
 /* Lien « Notre histoire » : sous la liste des univers sur mobile, à côté du titre sur ordinateur */
 .story-link-mobile{display:none}
 @media(max-width:800px){.treatments-intro .text-link{display:none}.story-link-mobile{display:flex;max-width:none;margin-top:26px}}
+.theme-menu p{font-size:11px;letter-spacing:.04em}.mobile-themes p{font-size:11px;letter-spacing:.04em}.theme-option small{font-size:11px}

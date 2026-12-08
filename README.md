@@ -29,7 +29,7 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 
 ## Designs au choix
 
-Quatre designs existent : **Bordeaux** (l’original, par défaut), **Moderne** (noir & blanc), **Sauge** (vert sauge & lin) et **Nuit dorée** (noir & or). Le sélecteur n’est plus affiché aux visiteuses : pour les présenter, ouvrir la page cachée **`designs.html`** (non référencée) ou ajouter `?design=moderne`, `?design=sauge`, `?design=nuit` ou `?design=original` à n’importe quelle adresse du site. Le choix est mémorisé sur l’appareil (`localStorage`). Couleurs : fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage. Une fois la cliente décidée, mettre ses couleurs dans `:root` et supprimer `designs.html`.
+Quatre designs existent : **Bordeaux** (l’original, par défaut), **Moderne** (noir & blanc), **Sauge** (vert sauge & lin) et **Nuit dorée** (noir & or). Un bouton « Design » dans l’en-tête (et dans le menu mobile) permet de passer de l’un à l’autre. Pour les présenter, on peut aussi ouvrir la page cachée **`designs.html`** (non référencée) ou ajouter `?design=moderne`, `?design=sauge`, `?design=nuit` ou `?design=original` à n’importe quelle adresse du site. Le choix est mémorisé sur l’appareil (`localStorage`). Couleurs : fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage. Une fois la cliente décidée, mettre ses couleurs dans `:root` et supprimer `designs.html`.
 
 ## Offre exceptionnelle
 
