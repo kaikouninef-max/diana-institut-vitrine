@@ -200,3 +200,23 @@ html[data-theme=sauge]{--em-color:#5d7148}html[data-theme=nuit]{--em-color:var(-
 .story-link-mobile{display:none}
 @media(max-width:800px){.treatments-intro .text-link{display:none}.story-link-mobile{display:flex;max-width:none;margin-top:26px}}
 .theme-menu p{font-size:11px;letter-spacing:.04em}.mobile-themes p{font-size:11px;letter-spacing:.04em}.theme-option small{font-size:11px}
+/* Mobile : les liens secondaires deviennent de vrais boutons (bordure, texte lisible, zone de toucher ≥ 48 px) */
+@media(max-width:800px){
+  .text-link.text-link,.round-link.round-link,.light-link.light-link{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;width:fit-content;max-width:100%;min-height:48px;margin-left:0;margin-right:0;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.2;text-align:left;text-decoration:none}
+  .text-link.text-link span,.light-link.light-link span{font-size:16px}
+  .text-link.text-link:active,.round-link.round-link:active{background:var(--ink);color:var(--paper)}
+  .round-link.round-link .round-arrow{order:2;width:auto;height:auto;border:0;background:none;font-size:16px;transform:none}
+  .round-link.round-link>span:last-child{order:1}
+  /* sur fond photo ou bordeaux : bouton clair */
+  .light-link.light-link{border-color:var(--on-photo);color:var(--on-photo)}
+  .offer-band-more.offer-band-more{width:100%;border-color:color-mix(in srgb,var(--on-band) 55%,transparent);color:var(--on-band);margin-top:12px}
+  /* boutons pleine largeur là où c’est l’action principale du bloc */
+  .soin-booking .text-link.text-link,.story-link-mobile.story-link-mobile{width:100%}
+  .treatment-detail .text-link.text-link{margin:4px 0 26px}
+  .address-card .text-link.text-link{margin-top:4px}
+  .success-links .text-link.text-link{width:100%}
+  /* ligne de l’offre sur les fiches : un encadré clair */
+  .offer-inline{border:1px solid var(--line);padding:14px 16px;margin-top:14px;color:var(--ink)}
+  .tarif-book{min-height:38px;display:inline-flex;align-items:center;font-size:11px}
+  .hero-ctas .round-link.round-link{width:fit-content}
+}
