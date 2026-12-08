@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f3e9de"/><stop offset="1" stop-color="#e4c6b2"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#dfb29c"/><stop offset="1" stop-color="#a8665c"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8ef" stop-opacity=".55"/><stop offset="1" stop-color="#fff8ef" stop-opacity="0"/></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .12  0 0 0 .2 0"/></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="610" cy="215" r="150" fill="none" stroke="#a8665c" stroke-opacity=".28" stroke-width="1.5"/>
+<circle cx="610" cy="215" r="118" fill="none" stroke="#a8665c" stroke-opacity=".14" stroke-width="1"/>
+<path d="M140 1000 V430 A260 260 0 0 1 660 430 V1000Z" fill="url(#ar)"/>
+<path d="M170 1000 V438 A230 230 0 0 1 630 438 V1000" fill="none" stroke="#fbf3ea" stroke-opacity=".28" stroke-width="1.2"/>
+<circle cx="400" cy="600" r="230" fill="url(#gl)"/>
+<g fill="none" stroke="#fbf3ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="345" cy="575" r="78"/><path d="M302.1 559.4 A46.8 46.8 0 0 1 337.2 529.8" stroke-opacity=".7"/><circle cx="480" cy="630" r="48"/><path d="M453.6 620.4 A28.8 28.8 0 0 1 475.2 602.2" stroke-opacity=".7"/><circle cx="430" cy="470" r="32"/><path d="M412.4 463.6 A19.2 19.2 0 0 1 426.8 451.4" stroke-opacity=".7"/><circle cx="320" cy="715" r="30"/><path d="M303.5 709 A18 18 0 0 1 317 697.6" stroke-opacity=".7"/><circle cx="515" cy="515" r="18"/><path d="M505.1 511.4 A10.8 10.8 0 0 1 513.2 504.6" stroke-opacity=".7"/><circle cx="405" cy="668" r="15"/><path d="M396.8 665 A9 9 0 0 1 403.5 659.3" stroke-opacity=".7"/><circle cx="470" cy="745" r="24"/><path d="M456.8 740.2 A14.4 14.4 0 0 1 467.6 731.1" stroke-opacity=".7"/><circle cx="280" cy="480" r="12"/><path d="M273.4 477.6 A7.2 7.2 0 0 1 278.8 473" stroke-opacity=".7"/></g>
+<g stroke="#a8665c" stroke-width="3" stroke-linecap="round" opacity=".75"><line x1="170" y1="190" x2="170" y2="250"/><line x1="144" y1="205" x2="196" y2="235"/><line x1="144" y1="235" x2="196" y2="205"/></g>
+<rect width="800" height="1000" filter="url(#gr)"/>
+</svg>

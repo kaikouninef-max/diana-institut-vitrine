@@ -1,0 +1,8 @@
+node_modules/
+.sites-runtime/
+*.log
+# Base des reservations (donnees clients) : ne jamais versionner
+data/*.db
+data/*.db-*
+# Configuration de l’ancien hébergeur
+.openai/
