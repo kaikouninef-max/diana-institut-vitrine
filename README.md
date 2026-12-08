@@ -27,6 +27,10 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 | Réserver : soin, formule, calendrier, heure, coordonnées | `dist/reserver.html` |
 | Connexion et agenda de l’institut | `dist/admin/` |
 
+## Offre exceptionnelle (pop-up)
+
+Une fenêtre présente l’offre « 6 soins à CHF 150.–, CHF 150.– en produits personnalisés PAYOT offerts » 2,5 s après l’arrivée sur le site, une fois par visite (mémorisé dans le `sessionStorage` du navigateur, effacé à la fermeture de l’onglet). Ensuite, un bouton « ✳ Offre exceptionnelle » en bas à gauche permet de la rouvrir. Elle ne s’ouvre pas d’elle-même sur la page Réserver. Texte et comportement : fin de `dist/app.js` ; style : fin de `dist/style.css`.
+
 ## Modifier les soins, les prix ou les horaires
 
 Tout est dans **`data/soins.mjs`** : catégories, soins, formules (libellé, durée réservée, prix), mentions de la carte et **horaires d’ouverture** utilisés pour proposer les créneaux. Après une modification :

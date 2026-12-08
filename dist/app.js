@@ -105,3 +105,55 @@ if (legalDialog) {
 }
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+// Offre exceptionnelle : pop-up affiché une fois par visite, puis accessible par un bouton
+(() => {
+  if (!document.querySelector('.footer')) return;
+  const script = document.currentScript || document.querySelector('script[src$="app.js"]');
+  const base = new URL('.', script.src).href;
+  const KEY = 'diana-offre-vue';
+  const onBooking = /reserver\.html$/.test(location.pathname);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+  const dialog = el('dialog', 'offer-dialog');
+  dialog.setAttribute('aria-labelledby', 'offer-title');
+  const close = el('button', 'dialog-close', '×');
+  close.type = 'button'; close.setAttribute('aria-label', 'Fermer l’offre');
+  const visual = el('div', 'offer-visual');
+  const img = el('img'); img.src = base + 'assets/beauty.jpg'; img.alt = ''; img.width = 1800; img.height = 2697;
+  visual.append(img);
+  const seal = el('span', 'offer-seal', '✳'); seal.setAttribute('aria-hidden', 'true');
+  const body = el('div', 'offer-body');
+  const title = el('h2'); title.id = 'offer-title'; title.append('Offre ', el('em', '', 'exceptionnelle.'));
+  const deal = el('p', 'offer-deal');
+  deal.append('À l’achat de ', el('strong', '', '6 soins à CHF 150.–'), el('span', 'offer-total', 'soit CHF 900.–'));
+  const gift = el('div', 'offer-gift');
+  const price = el('p', 'offer-price'); price.append(el('small', '', 'CHF'), ' 150.–');
+  gift.append(el('p', 'eyebrow', 'NOUS VOUS OFFRONS'), price, el('p', 'offer-gift-text', 'en produits personnalisés PAYOT'));
+  const perks = el('ul', 'offer-perks');
+  ['Diagnostic offert', 'Routine sur mesure', 'Visage & corps'].forEach(t => { const li = el('li'); li.append(el('span', '', '✳'), t); perks.append(li); });
+  const cta = el('a', 'book-button'); cta.href = base + 'reserver.html'; cta.append('Profiter de l’offre ', el('span', '', '↗'));
+  cta.lastChild.setAttribute('aria-hidden', 'true');
+  const tel = el('a', 'text-link'); tel.href = 'tel:+41213239443'; tel.append('Ou par téléphone · 021 323 94 43 ', el('span', '', '↗'));
+  body.append(el('p', 'eyebrow', 'INSTITUT DIANA · AMBASSADRICE PAYOT PARIS'), title, deal, gift, perks, cta, tel, el('p', 'offer-note', 'Sur rendez-vous uniquement.'));
+  dialog.append(close, visual, body, seal);
+
+  const pill = el('button', 'offer-pill');
+  pill.type = 'button';
+  pill.append(el('span', '', '✳'), 'Offre exceptionnelle');
+  pill.firstChild.setAttribute('aria-hidden', 'true');
+  document.body.append(dialog, pill);
+
+  const open = () => { if (!dialog.open) { dialog.showModal(); pill.classList.remove('is-visible'); } };
+  const shut = () => dialog.close();
+  dialog.addEventListener('close', () => { try { sessionStorage.setItem(KEY, '1'); } catch {} pill.classList.add('is-visible'); });
+  close.addEventListener('click', shut);
+  cta.addEventListener('click', () => { try { sessionStorage.setItem(KEY, '1'); } catch {} });
+  dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); });
+  pill.addEventListener('click', open);
+
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch {}
+  if (seen || onBooking) pill.classList.add('is-visible');
+  else setTimeout(() => { if (!document.querySelector('dialog[open]') && !document.body.classList.contains('menu-open')) open(); else pill.classList.add('is-visible'); }, 2500);
+})();
