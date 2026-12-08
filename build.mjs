@@ -82,7 +82,7 @@ const motifs = {
       const a = Math.PI * (0.15 + k / 6 * 0.7), rad = 70 + r * 24;
       s += `<circle cx="${f(400 + Math.cos(a) * rad * (k % 2 ? 1 : .96))}" cy="${f(690 - Math.sin(a) * rad)}" r="${f(3.5 + r * .7)}" fill="${L}" stroke="none" fill-opacity="${f(1 - r * .12)}"/>`;
     }
-    return s + `<path d="M285 720 Q400 790 515 720" stroke-opacity=".6"/><text x="400" y="770" text-anchor="middle" fill="${L}" stroke="none" font-family="Georgia,serif" font-size="34" opacity=".9">42</text>`;
+    return s + `<path d="M285 720 Q400 790 515 720" stroke-opacity=".6"/>`;
   },
   spiral: () => {
     let d = 'M400 600';
