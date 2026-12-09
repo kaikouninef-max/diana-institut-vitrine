@@ -4,6 +4,7 @@
 import { writeFile, mkdir, readFile, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { categories, soins, notes } from './data/soins.mjs';
+import { soinsPayot } from './data/soins-payot.mjs';
 
 const DIST = new URL('./dist/', import.meta.url);
 // Numéro de version des fichiers (empreinte du contenu) : force le rechargement après chaque mise à jour (Safari garde longtemps en cache)
@@ -147,7 +148,7 @@ const CARTE_EN_LIGNE = false;
 
 const NAV = CARTE_EN_LIGNE
   ? [['index.html', 'Accueil'], ['soins.html', 'Les soins'], ['tarifs.html', 'Tarifs'], ['contact.html', 'Contact']]
-  : [['index.html', 'Accueil'], ['contact.html', 'Contact']];
+  : [['index.html', 'Accueil'], ['soins-payot.html', 'Soins PAYOT'], ['contact.html', 'Contact']];
 
 function layout({ base = '', title, fullTitle, description, active, body, bodyClass = '', scripts = [], robots = '', preload = '' }) {
   const links = NAV.map(([href, label]) => `<a href="${base}${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('');
@@ -439,6 +440,19 @@ function reserverPage() {
   return layout({ title: 'Prendre rendez-vous', description: 'Prenez rendez-vous en ligne à l’Institut de beauté Diana, place Saint-François à Lausanne.', active: 'reserver.html', body, scripts: ['booking.js'], bodyClass: 'page-booking' });
 }
 
+// ---------------------------------------------------------------- Soins PAYOT (livret visage)
+function soinsPayotPage() {
+  const body = `${pageHead('Ambassadrice PAYOT Paris', 'Soins <em>PAYOT</em>', 'Les soins du visage de l’institut.<br>Prix en CHF, sur rendez-vous uniquement.')}
+    <section class="payot" aria-label="Soins PAYOT">
+${soinsPayot.map(s => `      <article class="payot-item reveal">
+        <div class="payot-head"><h2>${esc(s.name)}</h2><p class="payot-meta">${s.minutes ? `<span class="payot-duration">${s.minutes} min</span>` : ''}<span class="price">CHF ${chf(s.price)}${s.priceMax ? ` à ${chf(s.priceMax)}` : ''}</span></p></div>
+        <p>${esc(s.text)}</p>
+      </article>`).join('\n')}
+    </section>
+${rdvBand('')}`;
+  return layout({ title: 'Soins PAYOT', description: 'Les soins du visage PAYOT de l’Institut de beauté Diana à Lausanne, ambassadrice PAYOT Paris : durées, prix et description de chaque soin.', active: 'soins-payot.html', body });
+}
+
 // Rendez-vous sans réservation en ligne : par téléphone
 function rdvPhonePage() {
   const body = `${pageHead('Sur rendez-vous uniquement', 'Prendre <em>rendez-vous</em>', 'L’institut vous reçoit uniquement sur rendez-vous.<br>Appelez-nous : nous trouvons ensemble le moment qui vous convient.')}
@@ -568,6 +582,7 @@ await writeFile(new URL('index.html', DIST), homePage());
 await writeFile(new URL('soins.html', DIST), CARTE_EN_LIGNE ? soinsPage() : redirectTo('index.html', 'Les soins'));
 await writeFile(new URL('tarifs.html', DIST), CARTE_EN_LIGNE ? tarifsPage() : redirectTo('index.html', 'Tarifs'));
 await writeFile(new URL('contact.html', DIST), contactPage());
+await writeFile(new URL('soins-payot.html', DIST), soinsPayotPage());
 await writeFile(new URL('reserver.html', DIST), CARTE_EN_LIGNE ? reserverPage() : rdvPhonePage());
 await writeFile(new URL('histoire.html', DIST), histoireRedirect());
 // Fichiers de l’ancienne version, retirés du site (une copie reste dans dist/version-precedente/)
