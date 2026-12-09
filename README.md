@@ -90,7 +90,7 @@ La réservation a besoin d’un serveur Node.js qui tourne en continu (VPS, Info
 4. En SSH, dans le dossier du site : **`npm run admin`** pour créer l’identifiant et le mot de passe de la gérante.
 5. Redémarrer l’application depuis le Manager, puis ouvrir `https://<domaine>/admin/`.
 
-Les réservations sont dans `data/reservations.db` sur l’hébergement : le fichier n’est pas dans Git, il survit aux mises à jour du code. Pensez à le sauvegarder régulièrement (les sauvegardes automatiques de l’hébergement le couvrent).
+Les réservations sont dans `data/reservations.db` sur l’hébergement : le fichier n’est pas dans Git, il survit aux mises à jour du code. Pensez à le sauvegarder régulièrement.
 
 ## Contenu et sources
 
