@@ -174,6 +174,18 @@ address{font-style:normal}
 .price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .price-list li:last-child{border-bottom:0}
 
+/* Lignes de la carte (nom · durée · prix · réserver) */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 80px 110px 90px;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rows .row-name a{transition:color .2s}
+.rows .row-name a:hover{color:var(--deep)}
+.rows .row-duration{font-size:14px;color:var(--muted);text-align:right}
+.rows .price{text-align:right}
+.rows li>.price,.rows li>.from{justify-self:end}
+.row-book{justify-self:end;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);border-bottom:1px solid var(--opaline)}
+.row-book:hover{border-bottom-color:var(--deep)}
+.group .rows{max-width:860px}
+
 /* ---------------------------------------------------------------- Tarifs */
 .tarifs{max-width:820px;margin:0 auto;padding:10px var(--gutter) clamp(70px,9vw,120px)}
 .tarif-cat{margin-top:56px}
@@ -347,6 +359,10 @@ dialog p{color:var(--muted);font-size:15px}
   .card h3{font-size:21px}
 
   .field-row{grid-template-columns:1fr}
+  .rows li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0}
+  .rows .row-duration{grid-column:1;grid-row:2;text-align:left;font-size:13px}
+  .rows li>.price{grid-column:2;grid-row:1}
+  .row-book{grid-column:2;grid-row:2}
   .booking-step{padding:22px 18px}
   .booking-step legend{font-size:24px}
   .cal-day{font-size:14px;height:42px}

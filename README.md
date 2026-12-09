@@ -19,8 +19,8 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 | Page | Fichier |
 | --- | --- |
 | Accueil : l’institut, la fondatrice, bouton Rendez-vous (aucun soin, aucune offre) | `dist/index.html` |
-| Les soins (cartes par catégorie) | `dist/soins.html` |
-| Une page par soin (26) | `dist/soins/*.html` |
+| Les soins : rituels visage et corps en cartes, instants particuliers et épilation en lignes de prix | `dist/soins.html` |
+| Une page par rituel visage / corps (20) | `dist/soins/*.html` |
 | Tarifs | `dist/tarifs.html` |
 | Contact, accès, questions fréquentes | `dist/contact.html` |
 | Prendre rendez-vous : soin, formule, calendrier, heure, coordonnées | `dist/reserver.html` |
@@ -34,7 +34,7 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 - Deux polices : Italiana (titres) et DM Sans (texte). **Tous les prix** utilisent la même classe `.price` (DM Sans, chiffres alignés), au format « CHF 95.– ».
 - Une seule action par page : « Prendre rendez-vous » (en-tête, bas de chaque page, barre fixe sur mobile).
 - Plus de sélecteur de design ni de fenêtre « offre » : l’offre « 6 soins achetés » n’apparaît plus qu’en une ligne sur la page Tarifs.
-- Le soin « Le Masculin » a été retiré de la carte.
+- La carte suit exactement la liste de prix de l’institut (3 pages) : mêmes noms, même ordre (Visage, Instants particuliers, Corps, Épilation). Chaque instant et chaque zone d’épilation est une prestation à part (`simple: true` dans `data/soins.mjs` : une ligne nom · durée · prix, sans fiche). Le soin « Le Masculin » a été retiré à la demande de la cliente.
 
 ⚠ **À fournir par l’institut** : le texte « La fondatrice » de l’accueil est une proposition (nom relevé dans l’annuaire : Daniela Diana) et la photo est une image d’ambiance. Remplacer `assets/beauty.jpg` dans le bloc `#fondatrice` de `homePage()` (`build.mjs`) par un vrai portrait.
 

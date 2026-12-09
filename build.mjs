@@ -1,7 +1,7 @@
 // Génère toutes les pages du site (accueil compris) et les illustrations des soins
 // à partir de data/soins.mjs.
 // Usage : node build.mjs
-import { writeFile, mkdir, readFile, rm } from 'node:fs/promises';
+import { writeFile, mkdir, readFile, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { categories, soins, notes } from './data/soins.mjs';
 
@@ -275,12 +275,22 @@ function soinCard(s, base) {
 </article>`;
 }
 
+// Une ligne de la carte : nom, durée (si affichée), prix, et lien vers la fiche ou la réservation
+function soinRow(s, base) {
+  const o = s.options[0];
+  const name = s.simple ? esc(s.name) : `<a href="${base}soins/${s.slug}.html">${esc(s.name)}</a>`;
+  return `<li><span class="row-name">${name}</span><span class="row-duration">${dur(s, o)}</span>${s.options.length > 1 ? fromPrice(s) : price(o.price)}<a class="row-book" href="${base}reserver.html?soin=${s.slug}" aria-label="Réserver : ${esc(s.name)}">Réserver</a></li>`;
+}
+const groupBody = list => list.every(s => s.simple)
+  ? `<ul class="rows reveal">${list.map(s => soinRow(s, '')).join('')}</ul>`
+  : `<div class="cards">${list.map(s => soinCard(s, '')).join('\n')}</div>`;
+
 function soinsPage() {
   const groups = categories.map(c => `    <section class="group" id="${c.id}" aria-labelledby="g-${c.id}">
       <div class="group-head reveal"><h2 id="g-${c.id}">${esc(c.name)}</h2><p>${esc(c.intro)}</p></div>
-      <div class="cards">${soins.filter(s => s.cat === c.id).map(s => soinCard(s, '')).join('\n')}</div>
+      ${groupBody(soins.filter(s => s.cat === c.id))}
     </section>`).join('\n');
-  const body = `${pageHead('La carte', 'Nos <em>soins</em>', 'Visage, corps et épilation à la cire.<br>Chaque soin commence par un bilan de peau offert.')}
+  const body = `${pageHead('La carte', 'Nos <em>soins</em>', 'Rituels PAYOT visage et corps, instants particuliers et épilation à la cire.<br>Chaque soin commence par un bilan de peau offert.')}
     <nav class="subnav" aria-label="Catégories">${categories.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('')}<a href="tarifs.html">Tous les tarifs</a></nav>
 ${groups}
 ${rdvBand('')}`;
@@ -320,11 +330,11 @@ ${rdvBand('../')}`;
 
 // ---------------------------------------------------------------- Tarifs
 function tarifsPage() {
-  const body = `${pageHead('Prix en CHF', 'Nos <em>tarifs</em>', 'Tous les soins et leurs formules, en un coup d’œil.')}
+  const body = `${pageHead('Prix en CHF', 'Nos <em>tarifs</em>', 'La carte de l’institut, en un coup d’œil.')}
     <nav class="subnav" aria-label="Catégories">${categories.map(c => `<a href="#tarifs-${c.id}">${esc(c.name)}</a>`).join('')}</nav>
     <section class="tarifs" aria-label="Carte des tarifs">
 ${categories.map(c => `      <div class="tarif-cat reveal" id="tarifs-${c.id}"><h2>${esc(c.name)}</h2>
-${soins.filter(s => s.cat === c.id).map(s => `        <div class="tarif-soin"><h3><a href="soins/${s.slug}.html">${esc(s.name)}</a></h3><ul class="price-list">${s.options.map(o => `<li><span>${s.options.length > 1 ? esc(o.label) : (dur(s, o) || esc(o.label))}${s.options.length > 1 && dur(s, o) ? ` <span class="muted">· ${dur(s, o)}</span>` : ''}</span>${price(o.price)}</li>`).join('')}</ul></div>`).join('\n')}
+        <ul class="rows">${soins.filter(s => s.cat === c.id).map(s => soinRow(s, '')).join('')}</ul>
       </div>`).join('\n')}
       <ul class="notes reveal">${notes.map(n => `<li>${esc(n)}</li>`).join('')}<li>Offre : 6 soins achetés, CHF 150.– de produits PAYOT offerts (conditions à l’institut)</li></ul>
       <p class="note reveal">Les tarifs peuvent évoluer : la prestation et le prix vous sont confirmés lors de la prise de rendez-vous.</p>
@@ -515,10 +525,15 @@ const adminDashboard = () => adminShell('Agenda', `  <header class="admin-header
 // ---------------------------------------------------------------- Écriture
 await mkdir(new URL('soins/', DIST), { recursive: true });
 await mkdir(new URL('assets/soins/', DIST), { recursive: true });
-for (const s of soins) {
+const withPage = soins.filter(s => !s.simple);
+for (const s of withPage) {
   await writeFile(new URL(`assets/soins/${s.slug}.svg`, DIST), art(s.motif, s.cat));
   await writeFile(new URL(`soins/${s.slug}.html`, DIST), soinPage(s));
 }
+// Fiches de soins qui ne sont plus sur la carte
+const keep = new Set(withPage.map(s => s.slug));
+for (const [dir, ext] of [['soins/', '.html'], ['assets/soins/', '.svg']])
+  for (const f of await readdir(new URL(dir, DIST))) if (f.endsWith(ext) && !keep.has(f.slice(0, -ext.length))) await rm(new URL(dir + f, DIST));
 await writeFile(new URL('index.html', DIST), homePage());
 await writeFile(new URL('soins.html', DIST), soinsPage());
 await writeFile(new URL('tarifs.html', DIST), tarifsPage());
@@ -531,4 +546,4 @@ await rm(new URL('theme.js', DIST), { force: true });
 await mkdir(new URL('admin/', DIST), { recursive: true });
 await writeFile(new URL('admin/login.html', DIST), adminLogin());
 await writeFile(new URL('admin/index.html', DIST), adminDashboard());
-console.log(`OK : ${soins.length} soins, ${soins.length + 5} pages et ${soins.length} illustrations générées.`);
+console.log(`OK : ${soins.length} prestations, ${withPage.length} fiches de soin et ${withPage.length} illustrations générées.`);

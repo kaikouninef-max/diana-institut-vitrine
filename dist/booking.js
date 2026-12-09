@@ -10,6 +10,8 @@
   const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const pad = n => String(n).padStart(2, '0');
+  // Libellé de formule sans répéter la durée (« Soin 30 min · 30 min »)
+  const label = (s, o) => s.showDuration && !o.label.includes(`${o.minutes} min`) ? `${o.label} · ${o.minutes} min` : o.label;
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const fromIso = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
   const longDate = s => { const d = fromIso(s); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
@@ -35,7 +37,7 @@
   function fillOptions() {
     const s = soin();
     fSel.textContent = '';
-    s.options.forEach((o, i) => fSel.add(new Option(`${o.label}${s.showDuration ? ` · ${o.minutes} min` : ''} — CHF ${o.price}.–`, i)));
+    s.options.forEach((o, i) => fSel.add(new Option(`${label(s, o)} — CHF ${o.price}.–`, i)));
     fSel.value = String(Math.min(state.f, s.options.length - 1));
     state.f = Number(fSel.value);
     fSel.closest('.field').classList.toggle('is-single', s.options.length === 1);
@@ -139,7 +141,7 @@
   function renderSummary() {
     const s = soin(), o = option();
     q('#s-soin').textContent = s?.name || '—';
-    q('#s-f').textContent = o ? `${o.label}${s.showDuration ? ` · ${o.minutes} min` : ''}` : '—';
+    q('#s-f').textContent = o ? label(s, o) : '—';
     q('#s-day').textContent = state.day ? longDate(state.day) : '—';
     q('#s-time').textContent = state.time ? state.time.replace(':', 'h') : '—';
     q('#s-price').textContent = o ? `${o.price}.–` : '—';
