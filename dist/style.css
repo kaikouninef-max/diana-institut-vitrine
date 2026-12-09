@@ -280,6 +280,10 @@ address{font-style:normal}
 .booking-success .actions{justify-content:center}
 .is-offline .booking-steps{opacity:.55}
 
+.rdv-phone{text-align:center;padding:0 var(--gutter) clamp(80px,10vw,130px)}
+.rdv-phone-number{display:inline-block;font-family:var(--serif);font-size:clamp(40px,6vw,68px);letter-spacing:.02em;color:var(--deep);font-variant-numeric:lining-nums}
+.rdv-phone .actions{justify-content:center;margin:26px 0 30px}
+
 /* ---------------------------------------------------------------- Pied de page */
 .footer{background:var(--opaline-soft);padding:70px var(--gutter) 28px;font-size:14px}
 .footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;max-width:var(--max);margin:0 auto}

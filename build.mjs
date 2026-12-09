@@ -140,7 +140,14 @@ function art(motif, cat) {
 }
 
 // ---------------------------------------------------------------- Gabarit commun
-const NAV = [['index.html', 'Accueil'], ['soins.html', 'Les soins'], ['tarifs.html', 'Tarifs'], ['contact.html', 'Contact']];
+// Carte des soins en ligne (pages Soins, Tarifs, fiches et réservation en ligne).
+// false = retirée pour l’instant à la demande de la cliente : le site ne montre aucun soin ni prix,
+// et « Rendez-vous » mène à une page « par téléphone ». Remettre true puis « node build.mjs » pour tout rétablir.
+const CARTE_EN_LIGNE = false;
+
+const NAV = CARTE_EN_LIGNE
+  ? [['index.html', 'Accueil'], ['soins.html', 'Les soins'], ['tarifs.html', 'Tarifs'], ['contact.html', 'Contact']]
+  : [['index.html', 'Accueil'], ['contact.html', 'Contact']];
 
 function layout({ base = '', title, fullTitle, description, active, body, bodyClass = '', scripts = [], robots = '', preload = '' }) {
   const links = NAV.map(([href, label]) => `<a href="${base}${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('');
@@ -346,17 +353,17 @@ ${rdvBand('')}`;
 // ---------------------------------------------------------------- Contact
 function contactPage() {
   const faq = [
-    ['Comment prendre rendez-vous ?', `En ligne, depuis la page Rendez-vous, ou par téléphone au ${PHONE}. Les soins se font uniquement sur rendez-vous.`],
+    ['Comment prendre rendez-vous ?', `${CARTE_EN_LIGNE ? 'En ligne, depuis la page Rendez-vous, ou par' : 'Par'} téléphone au ${PHONE}. Les soins se font uniquement sur rendez-vous.`],
     ['Comment se passe un premier rendez-vous ?', 'Le soin commence par un bilan de peau offert, pour choisir le protocole adapté. Prévoyez d’arriver 5 minutes avant l’heure.'],
     ['Que signaler avant un soin ?', 'Grossesse, allergie, traitement en cours ou peau irritée : indiquez-le dans le message de réservation ou par téléphone.'],
-    ['Comment préparer une épilation ?', 'Laissez repousser les poils d’environ 5 mm, évitez l’exposition au soleil et les gommages juste avant et juste après la séance.'],
+    ...(CARTE_EN_LIGNE ? [['Comment préparer une épilation ?', 'Laissez repousser les poils d’environ 5 mm, évitez l’exposition au soleil et les gommages juste avant et juste après la séance.']] : []),
     ['Et si je dois annuler ?', `Prévenez l’institut au moins 48 h avant au ${PHONE}. Passé ce délai, le soin est dû.`],
   ];
   const body = `${pageHead('Place Saint-François · Lausanne', 'Nous <em>trouver</em>', '')}
     <section class="contact-grid" aria-label="Coordonnées">
       <div class="contact-item reveal"><h2>Adresse</h2><address>Place Saint-François 6<br>1003 Lausanne</address><a class="text-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Voir l’itinéraire</a></div>
-      <div class="contact-item reveal"><h2>Téléphone</h2><a class="contact-phone" href="${TEL}">${PHONE}</a><a class="text-link" href="reserver.html">Ou réserver en ligne</a></div>
-      <div class="contact-item reveal"><h2>Horaires</h2><p>Sur rendez-vous uniquement.<br>Les créneaux libres s’affichent sur la page Rendez-vous.</p></div>
+      <div class="contact-item reveal"><h2>Téléphone</h2><a class="contact-phone" href="${TEL}">${PHONE}</a>${CARTE_EN_LIGNE ? '<a class="text-link" href="reserver.html">Ou réserver en ligne</a>' : ''}</div>
+      <div class="contact-item reveal"><h2>Horaires</h2><p>Sur rendez-vous uniquement.<br>${CARTE_EN_LIGNE ? 'Les créneaux libres s’affichent sur la page Rendez-vous.' : `Par téléphone au ${PHONE}.`}</p></div>
       <div class="contact-item reveal"><h2>Accès</h2><p>Bus tl, arrêt « St-François ».<br>Métro m2 à quelques minutes à pied.</p></div>
     </section>
     <section class="faq" aria-labelledby="faq-title">
@@ -431,6 +438,29 @@ function reserverPage() {
     <script type="application/json" id="services-json">${data}</script>`;
   return layout({ title: 'Prendre rendez-vous', description: 'Prenez rendez-vous en ligne à l’Institut de beauté Diana, place Saint-François à Lausanne.', active: 'reserver.html', body, scripts: ['booking.js'], bodyClass: 'page-booking' });
 }
+
+// Rendez-vous sans réservation en ligne : par téléphone
+function rdvPhonePage() {
+  const body = `${pageHead('Sur rendez-vous uniquement', 'Prendre <em>rendez-vous</em>', 'L’institut vous reçoit uniquement sur rendez-vous.<br>Appelez-nous : nous trouvons ensemble le moment qui vous convient.')}
+    <section class="rdv-phone" aria-label="Prendre rendez-vous par téléphone">
+      <a class="rdv-phone-number reveal" href="${TEL}">${PHONE}</a>
+      <div class="actions reveal"><a class="btn" href="${TEL}">Appeler l’institut</a></div>
+      <p class="note reveal">Institut de beauté Diana · Place Saint-François 6, 1003 Lausanne · <a class="inline-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Itinéraire</a></p>
+    </section>`;
+  return layout({ title: 'Prendre rendez-vous', description: 'Prenez rendez-vous à l’Institut de beauté Diana, place Saint-François à Lausanne, au 021 323 94 43.', active: 'reserver.html', body, bodyClass: 'page-booking' });
+}
+// Page retirée : renvoie vers l’accueil
+const redirectTo = (target, title) => `<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <title>${title} · Diana — Institut de beauté Lausanne</title>
+</head>
+<body><p><a href="${target}">Continuer vers le site de l’Institut Diana</a></p></body>
+</html>
+`;
 
 // Ancienne page « Notre histoire » : son contenu est désormais sur l’accueil
 const histoireRedirect = () => `<!DOCTYPE html>
@@ -525,7 +555,7 @@ const adminDashboard = () => adminShell('Agenda', `  <header class="admin-header
 // ---------------------------------------------------------------- Écriture
 await mkdir(new URL('soins/', DIST), { recursive: true });
 await mkdir(new URL('assets/soins/', DIST), { recursive: true });
-const withPage = soins.filter(s => !s.simple);
+const withPage = CARTE_EN_LIGNE ? soins.filter(s => !s.simple) : [];
 for (const s of withPage) {
   await writeFile(new URL(`assets/soins/${s.slug}.svg`, DIST), art(s.motif, s.cat));
   await writeFile(new URL(`soins/${s.slug}.html`, DIST), soinPage(s));
@@ -535,10 +565,10 @@ const keep = new Set(withPage.map(s => s.slug));
 for (const [dir, ext] of [['soins/', '.html'], ['assets/soins/', '.svg']])
   for (const f of await readdir(new URL(dir, DIST))) if (f.endsWith(ext) && !keep.has(f.slice(0, -ext.length))) await rm(new URL(dir + f, DIST));
 await writeFile(new URL('index.html', DIST), homePage());
-await writeFile(new URL('soins.html', DIST), soinsPage());
-await writeFile(new URL('tarifs.html', DIST), tarifsPage());
+await writeFile(new URL('soins.html', DIST), CARTE_EN_LIGNE ? soinsPage() : redirectTo('index.html', 'Les soins'));
+await writeFile(new URL('tarifs.html', DIST), CARTE_EN_LIGNE ? tarifsPage() : redirectTo('index.html', 'Tarifs'));
 await writeFile(new URL('contact.html', DIST), contactPage());
-await writeFile(new URL('reserver.html', DIST), reserverPage());
+await writeFile(new URL('reserver.html', DIST), CARTE_EN_LIGNE ? reserverPage() : rdvPhonePage());
 await writeFile(new URL('histoire.html', DIST), histoireRedirect());
 // Fichiers de l’ancienne version, retirés du site (une copie reste dans dist/version-precedente/)
 await rm(new URL('designs.html', DIST), { force: true });
@@ -546,4 +576,4 @@ await rm(new URL('theme.js', DIST), { force: true });
 await mkdir(new URL('admin/', DIST), { recursive: true });
 await writeFile(new URL('admin/login.html', DIST), adminLogin());
 await writeFile(new URL('admin/index.html', DIST), adminDashboard());
-console.log(`OK : ${soins.length} prestations, ${withPage.length} fiches de soin et ${withPage.length} illustrations générées.`);
+console.log(`OK : carte des soins ${CARTE_EN_LIGNE ? 'en ligne' : 'retirée du site'} — ${withPage.length} fiches de soin et ${withPage.length} illustrations générées.`);

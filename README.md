@@ -28,6 +28,12 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 
 `histoire.html` redirige vers l’accueil (son contenu y est désormais).
 
+## Carte des soins : retirée pour l’instant
+
+À la demande de la cliente, le site ne montre actuellement **aucun soin ni prix** : il reste l’accueil, le contact et une page « Prendre rendez-vous » par téléphone. Les pages Soins et Tarifs renvoient vers l’accueil, les fiches de soin ne sont plus générées et la réservation en ligne est désactivée (l’espace institut reste disponible).
+
+Rien n’est perdu : la carte complète reste dans `data/soins.mjs`. Pour tout remettre en ligne (pages Soins, Tarifs, fiches, réservation en ligne), passer `CARTE_EN_LIGNE` à `true` en haut de la partie « Gabarit commun » de `build.mjs`, puis lancer `node build.mjs`.
+
 ## Design (version 2 — épurée, vert opaline)
 
 - Couleurs : vert opaline (`--opaline` #b5d3c6, fonds `--opaline-soft`, boutons `--deep` #4a7566) sur fond blanc cassé. Tout est en haut de `dist/style.css` (`:root`).
