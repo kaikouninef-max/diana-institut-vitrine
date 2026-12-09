@@ -12,6 +12,7 @@ for (const f of ['style.css', 'app.js', 'booking.js', 'admin/admin.js', 'admin/a
 const asset = (base, f) => `${base}${f}?v=${V[f]}`;
 const PHONE = '021 323 94 43';
 const TEL = 'tel:+41213239443';
+const MAP_EMBED = 'https://www.google.com/maps?q=Place+Saint-Fran%C3%A7ois+6,+1003+Lausanne,+Suisse&amp;z=17&amp;output=embed';
 const MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Institut+de+beaut%C3%A9+Diana+Place+Saint-Fran%C3%A7ois+6+1003+Lausanne';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -190,7 +191,7 @@ function footer(base) {
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> Institut de beauté Diana · Lausanne</span><button type="button" id="legal-open">Informations &amp; confidentialité</button></div>
   </footer>
-  <dialog id="legal-dialog"><button class="dialog-close" type="button" aria-label="Fermer les informations">×</button><p class="kicker">Institut de beauté Diana</p><h2>Informations</h2><p>Institut de beauté Diana, Place Saint-François 6, 1003 Lausanne, Suisse. Téléphone : <a href="${TEL}">${PHONE}</a>.</p><h3>Votre confidentialité</h3><p>Les données saisies lors d’une réservation (nom, téléphone, e-mail, message) servent uniquement à gérer votre rendez-vous et ne sont transmises à aucun tiers. Le site ne contient ni outil d’analyse d’audience, ni cookies publicitaires. Les polices et les images sont hébergées avec le site. L’hébergeur peut traiter les données techniques nécessaires à la fourniture et à la sécurité du service. Le lien d’itinéraire ouvre Google Maps, dont la politique de confidentialité s’applique lors de votre visite.</p><h3>Visuels</h3><p>Les photographies sont des images d’ambiance et ne représentent pas les locaux, l’équipe ou les résultats de l’institut. Portrait : Oliver Johnson / Unsplash. Photographies de soin : Pexels. Illustrations des soins : créations originales.</p><h3>Prestations et tarifs</h3><p>Les prix sont indiqués en francs suisses. Ils peuvent évoluer : l’institut vous confirme la prestation et le tarif lors de la prise de rendez-vous.</p></dialog>`;
+  <dialog id="legal-dialog"><button class="dialog-close" type="button" aria-label="Fermer les informations">×</button><p class="kicker">Institut de beauté Diana</p><h2>Informations</h2><p>Institut de beauté Diana, Place Saint-François 6, 1003 Lausanne, Suisse. Téléphone : <a href="${TEL}">${PHONE}</a>.</p><h3>Votre confidentialité</h3><p>Les données saisies lors d’une réservation (nom, téléphone, e-mail, message) servent uniquement à gérer votre rendez-vous et ne sont transmises à aucun tiers. Le site ne contient ni outil d’analyse d’audience, ni cookies publicitaires. Les polices et les images sont hébergées avec le site, à l’exception de la carte Google Maps de la page d’accueil. L’hébergeur peut traiter les données techniques nécessaires à la fourniture et à la sécurité du service. La carte de la page d’accueil et le lien d’itinéraire sont fournis par Google Maps : lorsqu’ils s’affichent ou que vous les ouvrez, la politique de confidentialité de Google s’applique.</p><h3>Visuels</h3><p>Les photographies sont des images d’ambiance et ne représentent pas les locaux, l’équipe ou les résultats de l’institut. Portrait : Oliver Johnson / Unsplash. Photographies de soin : Pexels. Illustrations des soins : créations originales.</p><h3>Prestations et tarifs</h3><p>Les prix sont indiqués en francs suisses. Ils peuvent évoluer : l’institut vous confirme la prestation et le tarif lors de la prise de rendez-vous.</p></dialog>`;
 }
 
 const pageHead = (kicker, title, text) => `    <section class="page-head" aria-labelledby="page-title">
@@ -241,7 +242,19 @@ function homePage() {
       </div>
     </section>
 
-${rdvBand('')}`;
+${rdvBand('')}
+
+    <section class="find" id="nous-trouver" aria-labelledby="find-title">
+      <div class="find-text">
+        <p class="kicker reveal">Nous trouver</p>
+        <h2 id="find-title" class="reveal">Comment nous <em>trouver</em></h2>
+        <address class="reveal">Institut de beauté Diana<br>Place Saint-François 6<br>1003 Lausanne</address>
+        <p class="reveal">En plein centre de Lausanne, à deux pas de l’église Saint-François.</p>
+        <ul class="find-list reveal"><li><strong>Bus tl</strong> arrêt « St-François »</li><li><strong>Métro m2</strong> à quelques minutes à pied</li><li><strong>Sur rendez-vous</strong> <a class="inline-link" href="${TEL}">${PHONE}</a></li></ul>
+        <a class="text-link reveal" href="${MAPS}" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire</a>
+      </div>
+      <div class="find-map reveal"><iframe src="${MAP_EMBED}" title="Carte : Institut de beauté Diana, Place Saint-François 6, Lausanne" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </section>`;
   return layout({
     fullTitle: 'Diana — Institut de beauté à Lausanne · Ambassadrice PAYOT',
     description: 'Institut de beauté à Lausanne, place Saint-François 6. Ambassadrice PAYOT Paris. Sur rendez-vous : réservation en ligne ou au 021 323 94 43.',
