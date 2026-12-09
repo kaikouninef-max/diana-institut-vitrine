@@ -6,3 +6,5 @@ data/*.db
 data/*.db-*
 # Configuration de l’ancien hébergeur
 .openai/
+# Aperçus d’écran (non publiés)
+apercu-*.png
