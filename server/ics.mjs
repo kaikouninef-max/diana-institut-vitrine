@@ -61,7 +61,7 @@ export function calendarFeed(rows, { name = 'Institut Diana — Rendez-vous', ho
         : [`DTSTART:${stamp(zurichToUtc(b.day, b.start_min))}`, `DTEND:${stamp(zurichToUtc(b.day, b.start_min + b.minutes))}`]),
       `SUMMARY:${text(summary)}`,
       ...(desc ? [`DESCRIPTION:${text(desc)}`] : []),
-      ...(!isBlock ? ['LOCATION:Institut de beauté Diana\\, Place Saint-François 6\\, 1003 Lausanne'] : []),
+      ...(!isBlock ? ['LOCATION:Institut de beauté Diana\\, Place Saint-François 6 (1er étage)\\, 1003 Lausanne'] : []),
       `STATUS:${b.status === 'cancelled' ? 'CANCELLED' : 'CONFIRMED'}`,
       'END:VEVENT');
   }

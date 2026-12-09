@@ -69,13 +69,13 @@ function footer(base) {
   return `  <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand"><a class="brand" href="${base}index.html" aria-label="Diana, accueil"><span class="brand-name">diana<span class="brand-dot">.</span></span><small>Institut de beauté</small></a><p>Ambassadrice PAYOT Paris</p></div>
-      <div><p class="footer-title">Adresse</p><address>Place Saint-François 6<br>1003 Lausanne</address><a class="footer-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Itinéraire</a></div>
+      <div><p class="footer-title">Adresse</p><address>Place Saint-François 6, 1<sup>er</sup> étage<br>1003 Lausanne</address><a class="footer-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Itinéraire</a></div>
       <div><p class="footer-title">Contact</p><a class="footer-link" href="${TEL}">${PHONE}</a><p>Sur rendez-vous uniquement</p></div>
       <nav class="footer-nav" aria-label="Pied de page">${NAV.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}<a href="${base}reserver.html">Rendez-vous</a></nav>
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> Institut de beauté Diana · Lausanne</span><button type="button" id="legal-open">Informations &amp; confidentialité</button></div>
   </footer>
-  <dialog id="legal-dialog"><button class="dialog-close" type="button" aria-label="Fermer les informations">×</button><p class="kicker">Institut de beauté Diana</p><h2>Informations</h2><p>Institut de beauté Diana, Place Saint-François 6, 1003 Lausanne, Suisse. Téléphone : <a href="${TEL}">${PHONE}</a>.</p><h3>Votre confidentialité</h3><p>Les données saisies lors d’une réservation (nom, téléphone, e-mail, message) servent uniquement à gérer votre rendez-vous et ne sont transmises à aucun tiers. Le site ne contient ni outil d’analyse d’audience, ni cookies publicitaires. Les polices et les images sont hébergées avec le site, à l’exception de la carte Google Maps de la page d’accueil. L’hébergeur peut traiter les données techniques nécessaires à la fourniture et à la sécurité du service. La carte de la page d’accueil et le lien d’itinéraire sont fournis par Google Maps : lorsqu’ils s’affichent ou que vous les ouvrez, la politique de confidentialité de Google s’applique.</p><h3>Visuels</h3><p>Les photographies sont des images d’ambiance et ne représentent pas les locaux, l’équipe ou les résultats de l’institut. Portrait : Oliver Johnson / Unsplash. Photographies de soin : Pexels. Illustrations des soins : créations originales.</p><h3>Prestations et tarifs</h3><p>Les prix sont indiqués en francs suisses. Ils peuvent évoluer : l’institut vous confirme la prestation et le tarif lors de la prise de rendez-vous.</p></dialog>`;
+  <dialog id="legal-dialog"><button class="dialog-close" type="button" aria-label="Fermer les informations">×</button><p class="kicker">Institut de beauté Diana</p><h2>Informations</h2><p>Institut de beauté Diana, Place Saint-François 6 (1<sup>er</sup> étage), 1003 Lausanne, Suisse. Téléphone : <a href="${TEL}">${PHONE}</a>.</p><h3>Votre confidentialité</h3><p>Les données saisies lors d’une réservation (nom, téléphone, e-mail, message) servent uniquement à gérer votre rendez-vous et ne sont transmises à aucun tiers. Le site ne contient ni outil d’analyse d’audience, ni cookies publicitaires. Les polices et les images sont hébergées avec le site, à l’exception de la carte Google Maps de la page d’accueil. L’hébergeur peut traiter les données techniques nécessaires à la fourniture et à la sécurité du service. La carte de la page d’accueil et le lien d’itinéraire sont fournis par Google Maps : lorsqu’ils s’affichent ou que vous les ouvrez, la politique de confidentialité de Google s’applique.</p><h3>Visuels</h3><p>Les photographies sont des images d’ambiance et ne représentent pas les locaux, l’équipe ou les résultats de l’institut. Portrait : Oliver Johnson / Unsplash. Photographies de soin : Pexels. Illustrations des soins : créations originales.</p><h3>Prestations et tarifs</h3><p>Les prix sont indiqués en francs suisses. Ils peuvent évoluer : l’institut vous confirme la prestation et le tarif lors de la prise de rendez-vous.</p></dialog>`;
 }
 
 const pageHead = (kicker, title, text) => `    <section class="page-head" aria-labelledby="page-title">
@@ -138,7 +138,7 @@ ${rdvBand('')}
       <div class="find-text">
         <p class="kicker reveal">Nous trouver</p>
         <h2 id="find-title" class="reveal">Comment nous <em>trouver</em></h2>
-        <address class="reveal">Institut de beauté Diana<br>Place Saint-François 6<br>1003 Lausanne</address>
+        <address class="reveal">Institut de beauté Diana<br>Place Saint-François 6<br>1<sup>er</sup> étage<br>1003 Lausanne</address>
         <p class="reveal">En plein centre de Lausanne, à deux pas de l’église Saint-François.</p>
         <ul class="find-list reveal"><li><strong>Bus tl</strong> arrêt « St-François »</li><li><strong>Métro m2</strong> à quelques minutes à pied</li><li><strong>Sur rendez-vous</strong> <a class="inline-link" href="${TEL}">${PHONE}</a></li></ul>
         <a class="text-link reveal" href="${MAPS}" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire</a>
@@ -164,7 +164,7 @@ function contactPage() {
   ];
   const body = `${pageHead('Place Saint-François · Lausanne', 'Nous <em>trouver</em>', '')}
     <section class="contact-grid" aria-label="Coordonnées">
-      <div class="contact-item reveal"><h2>Adresse</h2><address>Place Saint-François 6<br>1003 Lausanne</address><a class="text-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Voir l’itinéraire</a></div>
+      <div class="contact-item reveal"><h2>Adresse</h2><address>Place Saint-François 6<br>1<sup>er</sup> étage<br>1003 Lausanne</address><a class="text-link" href="${MAPS}" target="_blank" rel="noopener noreferrer">Voir l’itinéraire</a></div>
       <div class="contact-item reveal"><h2>Téléphone</h2><a class="contact-phone" href="${TEL}">${PHONE}</a><a class="text-link" href="reserver.html">Ou réserver en ligne</a></div>
       <div class="contact-item reveal"><h2>Horaires</h2><p>Sur rendez-vous uniquement.<br>Les créneaux libres s’affichent au moment de réserver.</p></div>
       <div class="contact-item reveal"><h2>Accès</h2><p>Bus tl, arrêt « St-François ».<br>Métro m2 à quelques minutes à pied.</p></div>
@@ -228,7 +228,7 @@ function reserverPage() {
           <p class="form-error" id="booking-error" role="alert"></p>
           <button class="btn btn-block book-button" type="submit" id="booking-submit">Confirmer le rendez-vous</button>
           <ul class="summary-notes">${[notes[0], notes[1], notes[2]].map(n => `<li>${esc(n)}</li>`).join('')}</ul>
-          <p class="summary-address">Place Saint-François 6, 1003 Lausanne</p>
+          <p class="summary-address">Place Saint-François 6, 1<sup>er</sup> étage, 1003 Lausanne</p>
         </aside>
       </form>
       <div class="booking-success" id="booking-success" tabindex="-1" hidden>

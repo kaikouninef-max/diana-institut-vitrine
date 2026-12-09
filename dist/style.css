@@ -43,6 +43,7 @@ p{margin:0 0 1em}
 address{font-style:normal}
 :focus-visible{outline:2px solid var(--deep);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:10px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}.skip:focus{left:10px}
+sup{font-size:.68em;line-height:0;vertical-align:super}
 .muted{color:var(--muted)}
 
 /* Petits libellés et textes */
