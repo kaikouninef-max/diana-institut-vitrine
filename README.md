@@ -18,39 +18,39 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 
 | Page | Fichier |
 | --- | --- |
-| Accueil (contenu d’origine + bloc « La carte ») | `dist/index.html` |
-| Notre histoire | `dist/histoire.html` |
-| Les soins : un bloc par soin, liste déroulante des formules et prix | `dist/soins.html` |
-| Une page par soin (27) | `dist/soins/*.html` |
+| Accueil : l’institut, la fondatrice, bouton Rendez-vous (aucun soin, aucune offre) | `dist/index.html` |
+| Les soins (cartes par catégorie) | `dist/soins.html` |
+| Une page par soin (26) | `dist/soins/*.html` |
 | Tarifs | `dist/tarifs.html` |
 | Contact, accès, questions fréquentes | `dist/contact.html` |
-| Réserver : soin, formule, calendrier, heure, coordonnées | `dist/reserver.html` |
+| Prendre rendez-vous : soin, formule, calendrier, heure, coordonnées | `dist/reserver.html` |
 | Connexion et agenda de l’institut | `dist/admin/` |
 
-## Designs au choix
+`histoire.html` redirige vers l’accueil (son contenu y est désormais).
 
-Cinq designs existent : **Bordeaux** (l’original, par défaut), **Neutre** (lin, grège & taupe), **Moderne** (noir & blanc), **Sauge** (vert sauge & lin) et **Nuit dorée** (noir & or). Un bouton « Design » dans l’en-tête (et dans le menu mobile) permet de passer de l’un à l’autre. Pour les présenter, on peut aussi ouvrir la page cachée **`designs.html`** (non référencée) ou ajouter `?design=neutre`, `?design=moderne`, `?design=sauge`, `?design=nuit` ou `?design=original` à n’importe quelle adresse du site. Le choix est mémorisé sur l’appareil (`localStorage`). Couleurs : fin de `dist/style.css` (`html[data-theme=…]`) ; `dist/theme.js` applique le design avant l’affichage. Une fois la cliente décidée, mettre ses couleurs dans `:root` et supprimer `designs.html`.
+## Design (version 2 — épurée, vert opaline)
 
-## Offre exceptionnelle
+- Couleurs : vert opaline (`--opaline` #b5d3c6, fonds `--opaline-soft`, boutons `--deep` #4a7566) sur fond blanc cassé. Tout est en haut de `dist/style.css` (`:root`).
+- Deux polices : Italiana (titres) et DM Sans (texte). **Tous les prix** utilisent la même classe `.price` (DM Sans, chiffres alignés), au format « CHF 95.– ».
+- Une seule action par page : « Prendre rendez-vous » (en-tête, bas de chaque page, barre fixe sur mobile).
+- Plus de sélecteur de design ni de fenêtre « offre » : l’offre « 6 soins achetés » n’apparaît plus qu’en une ligne sur la page Tarifs.
+- Le soin « Le Masculin » a été retiré de la carte.
 
-Une seule mise en avant : le bloc « 6 soins achetés, CHF 150.– offerts » sur l’accueil, après les soins à la une. Le détail s’ouvre en fenêtre uniquement à la demande (bouton « Voir le détail de l’offre », ligne discrète sur chaque fiche de soin et sur la page Tarifs). Pas d’ouverture automatique. Texte de la fenêtre : `dist/app.js` ; bloc de l’accueil : `dist/index.html`.
+⚠ **À fournir par l’institut** : le texte « La fondatrice » de l’accueil est une proposition (nom relevé dans l’annuaire : Daniela Diana) et la photo est une image d’ambiance. Remplacer `assets/beauty.jpg` dans le bloc `#fondatrice` de `homePage()` (`build.mjs`) par un vrai portrait.
 
-## Principes de mise en page (version allégée)
+## Ancienne version (sauvegarde)
 
-- Une action principale par page : « Réserver » (en-tête sur ordinateur, barre fixe sur mobile qui apparaît après le premier écran et se masque quand on descend).
-- Accueil : haut de page → avantages (une ligne) → univers de soins → soins à la une → offre → photo → contact.
-- Cartes de soins cliquables en entier (nom, une phrase, « dès CHF … ») ; formules, prix exacts et bouton Réserver sur la fiche du soin. Filtres sur la page Soins.
-- Pas de texte sous 11 px ; mentions décoratives (numéros, petites capitales) retirées.
+La version précédente (bordeaux, 5 designs, accueil complet) est conservée telle quelle dans **`dist/version-precedente/`** : elle reste consultable à l’adresse `…/version-precedente/index.html` (non référencée par les moteurs de recherche). Le code source correspondant est le commit `4891a63` de l’historique Git.
 
 ## Modifier les soins, les prix ou les horaires
 
 Tout est dans **`data/soins.mjs`** : catégories, soins, formules (libellé, durée réservée, prix), mentions de la carte et **horaires d’ouverture** utilisés pour proposer les créneaux. Après une modification :
 
 ```
-node build.mjs      # régénère les pages Soins, Tarifs, Histoire, Contact, Réserver, chaque fiche et les illustrations
+node build.mjs      # régénère toutes les pages (accueil compris), chaque fiche et les illustrations
 ```
 
-puis redémarrez `server.mjs`. Ne modifiez pas directement les pages générées : elles sont réécrites à chaque `build`. Seul `dist/index.html` est édité à la main (le bloc entre les marqueurs `featured` est régénéré).
+puis redémarrez `server.mjs`. Ne modifiez pas directement les pages générées : elles sont réécrites à chaque `build`. L’accueil (`dist/index.html`) est lui aussi généré : son texte est dans la fonction `homePage()` de `build.mjs`.
 
 ⚠ **À vérifier par l’institut** : les horaires d’ouverture (proposition : mardi à samedi, fermé dimanche et lundi), et les durées des épilations, que la carte n’indique pas (elles servent seulement à bloquer l’agenda et ne sont pas affichées au public).
 

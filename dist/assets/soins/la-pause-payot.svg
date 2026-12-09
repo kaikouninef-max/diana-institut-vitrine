@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f3e9de"/><stop offset="1" stop-color="#e4c6b2"/></linearGradient>
-<linearGradient id="ar" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#dfb29c"/><stop offset="1" stop-color="#a8665c"/></linearGradient>
-<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8ef" stop-opacity=".55"/><stop offset="1" stop-color="#fff8ef" stop-opacity="0"/></radialGradient>
-<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .12  0 0 0 .2 0"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f2f7f4"/><stop offset="1" stop-color="#d6e8df"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#b5d3c6"/><stop offset="1" stop-color="#6f9e8c"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbfffd" stop-opacity=".55"/><stop offset="1" stop-color="#fbfffd" stop-opacity="0"/></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .27  0 0 0 0 .22  0 0 0 .16 0"/></filter>
 </defs>
 <rect width="800" height="1000" fill="url(#bg)"/>
-<circle cx="610" cy="215" r="150" fill="none" stroke="#a8665c" stroke-opacity=".28" stroke-width="1.5"/>
-<circle cx="610" cy="215" r="118" fill="none" stroke="#a8665c" stroke-opacity=".14" stroke-width="1"/>
+<circle cx="610" cy="215" r="150" fill="none" stroke="#6f9e8c" stroke-opacity=".28" stroke-width="1.5"/>
+<circle cx="610" cy="215" r="118" fill="none" stroke="#6f9e8c" stroke-opacity=".14" stroke-width="1"/>
 <path d="M140 1000 V430 A260 260 0 0 1 660 430 V1000Z" fill="url(#ar)"/>
-<path d="M170 1000 V438 A230 230 0 0 1 630 438 V1000" fill="none" stroke="#fbf3ea" stroke-opacity=".28" stroke-width="1.2"/>
+<path d="M170 1000 V438 A230 230 0 0 1 630 438 V1000" fill="none" stroke="#f8fcfa" stroke-opacity=".28" stroke-width="1.2"/>
 <circle cx="400" cy="600" r="230" fill="url(#gl)"/>
-<g fill="none" stroke="#fbf3ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="290" y1="440" x2="510" y2="440"/><line x1="290" y1="760" x2="510" y2="760"/><line x1="300" y1="440" x2="300" y2="760" stroke-opacity=".5"/><line x1="500" y1="440" x2="500" y2="760" stroke-opacity=".5"/><path d="M325 460 H475 C475 555 412 578 412 600 C412 622 475 645 475 740 H325 C325 645 388 622 388 600 C388 578 325 555 325 460Z"/><path d="M345 740 Q400 668 455 740Z" fill="#fbf3ea" fill-opacity=".45" stroke="none"/><path d="M362 520 H438 Q412 560 400 575 Q388 560 362 520Z" fill="#fbf3ea" fill-opacity=".45" stroke="none"/><line x1="400" y1="600" x2="400" y2="690" stroke-dasharray="2 9"/></g>
-<g stroke="#a8665c" stroke-width="3" stroke-linecap="round" opacity=".75"><line x1="170" y1="190" x2="170" y2="250"/><line x1="144" y1="205" x2="196" y2="235"/><line x1="144" y1="235" x2="196" y2="205"/></g>
+<g fill="none" stroke="#f8fcfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="290" y1="440" x2="510" y2="440"/><line x1="290" y1="760" x2="510" y2="760"/><line x1="300" y1="440" x2="300" y2="760" stroke-opacity=".5"/><line x1="500" y1="440" x2="500" y2="760" stroke-opacity=".5"/><path d="M325 460 H475 C475 555 412 578 412 600 C412 622 475 645 475 740 H325 C325 645 388 622 388 600 C388 578 325 555 325 460Z"/><path d="M345 740 Q400 668 455 740Z" fill="#f8fcfa" fill-opacity=".45" stroke="none"/><path d="M362 520 H438 Q412 560 400 575 Q388 560 362 520Z" fill="#f8fcfa" fill-opacity=".45" stroke="none"/><line x1="400" y1="600" x2="400" y2="690" stroke-dasharray="2 9"/></g>
+<g stroke="#6f9e8c" stroke-width="3" stroke-linecap="round" opacity=".75"><line x1="170" y1="190" x2="170" y2="250"/><line x1="144" y1="205" x2="196" y2="235"/><line x1="144" y1="235" x2="196" y2="205"/></g>
 <rect width="800" height="1000" filter="url(#gr)"/>
 </svg>
