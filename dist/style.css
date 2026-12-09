@@ -294,6 +294,10 @@ address{font-style:normal}
 .payot-duration{font-size:14px;color:var(--muted)}
 .payot-item>p{color:var(--muted);margin:0;max-width:44em}
 
+.epil-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.epil-list li{padding:18px 0;font-size:17px}
+.epil-list li:last-child{border-bottom:0}
+
 /* ---------------------------------------------------------------- Pied de page */
 .footer{background:var(--opaline-soft);padding:70px var(--gutter) 28px;font-size:14px}
 .footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;max-width:var(--max);margin:0 auto}

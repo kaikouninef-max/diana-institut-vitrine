@@ -32,6 +32,10 @@ Sous Windows, double-cliquez sur `CREER COMPTE ADMIN.cmd` (une seule fois), puis
 
 `dist/soins-payot.html` (menu « Soins PAYOT ») : les soins du visage du livret de l’institut, avec durée, prix et description. Texte et prix dans **`data/soins-payot.mjs`** (puis `node build.mjs`). Retirés à la demande de la cliente : La Jeunesse, Le Masculin, L’Expert Facialiste.
 
+## Page « Épilation »
+
+`dist/epilation.html` (menu « Épilation ») : les 14 zones et leurs prix, repris de la liste de prix (page 3). Prix dans la catégorie `epilation` de **`data/soins.mjs`** (puis `node build.mjs`).
+
 ## Carte des soins : retirée pour l’instant
 
 À la demande de la cliente, le site ne montre actuellement **aucun soin ni prix** : il reste l’accueil, le contact et une page « Prendre rendez-vous » par téléphone. Les pages Soins et Tarifs renvoient vers l’accueil, les fiches de soin ne sont plus générées et la réservation en ligne est désactivée (l’espace institut reste disponible).

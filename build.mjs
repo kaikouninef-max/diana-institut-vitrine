@@ -148,7 +148,7 @@ const CARTE_EN_LIGNE = false;
 
 const NAV = CARTE_EN_LIGNE
   ? [['index.html', 'Accueil'], ['soins.html', 'Les soins'], ['tarifs.html', 'Tarifs'], ['contact.html', 'Contact']]
-  : [['index.html', 'Accueil'], ['soins-payot.html', 'Soins PAYOT'], ['contact.html', 'Contact']];
+  : [['index.html', 'Accueil'], ['soins-payot.html', 'Soins PAYOT'], ['epilation.html', 'Épilation'], ['contact.html', 'Contact']];
 
 function layout({ base = '', title, fullTitle, description, active, body, bodyClass = '', scripts = [], robots = '', preload = '' }) {
   const links = NAV.map(([href, label]) => `<a href="${base}${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('');
@@ -453,6 +453,17 @@ ${rdvBand('')}`;
   return layout({ title: 'Soins PAYOT', description: 'Les soins du visage PAYOT de l’Institut de beauté Diana à Lausanne, ambassadrice PAYOT Paris : durées, prix et description de chaque soin.', active: 'soins-payot.html', body });
 }
 
+// ---------------------------------------------------------------- Épilation (liste de prix, page 3)
+function epilationPage() {
+  const list = soins.filter(s => s.cat === 'epilation');
+  const body = `${pageHead('À la cire uniquement', '<em>Épilation</em>', 'Zone par zone, à la cire.<br>Prix en CHF, sur rendez-vous uniquement.')}
+    <section class="payot" aria-label="Tarifs de l’épilation">
+      <ul class="price-list epil-list reveal">${list.map(s => `<li><span>${esc(s.name)}</span>${price(s.options[0].price)}</li>`).join('')}</ul>
+    </section>
+${rdvBand('')}`;
+  return layout({ title: 'Épilation à la cire', description: 'Épilation à la cire à l’Institut de beauté Diana, Lausanne : sourcils, lèvre, menton, aisselles, bikini, jambes, bras, dos et ventre. Prix en CHF.', active: 'epilation.html', body });
+}
+
 // Rendez-vous sans réservation en ligne : par téléphone
 function rdvPhonePage() {
   const body = `${pageHead('Sur rendez-vous uniquement', 'Prendre <em>rendez-vous</em>', 'L’institut vous reçoit uniquement sur rendez-vous.<br>Appelez-nous : nous trouvons ensemble le moment qui vous convient.')}
@@ -583,6 +594,7 @@ await writeFile(new URL('soins.html', DIST), CARTE_EN_LIGNE ? soinsPage() : redi
 await writeFile(new URL('tarifs.html', DIST), CARTE_EN_LIGNE ? tarifsPage() : redirectTo('index.html', 'Tarifs'));
 await writeFile(new URL('contact.html', DIST), contactPage());
 await writeFile(new URL('soins-payot.html', DIST), soinsPayotPage());
+await writeFile(new URL('epilation.html', DIST), epilationPage());
 await writeFile(new URL('reserver.html', DIST), CARTE_EN_LIGNE ? reserverPage() : rdvPhonePage());
 await writeFile(new URL('histoire.html', DIST), histoireRedirect());
 // Fichiers de l’ancienne version, retirés du site (une copie reste dans dist/version-precedente/)
