@@ -292,11 +292,29 @@ address{font-style:normal}
 .payot-head h2{font-size:clamp(24px,2.4vw,30px)}
 .payot-meta{display:flex;align-items:baseline;gap:18px;margin:0;white-space:nowrap;font-size:17px}
 .payot-duration{font-size:14px;color:var(--muted)}
-.payot-item>p{color:var(--muted);margin:0;max-width:44em}
 
 .epil-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.epil-list li{padding:18px 0;font-size:17px}
-.epil-list li:last-child{border-bottom:0}
+
+/* Réservation : rappel du soin choisi */
+.chosen{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 18px;max-width:760px;margin:-10px auto 40px;padding:18px 24px;background:var(--opaline-mist);border:1px solid var(--opaline);text-align:center}
+.chosen-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep)}
+.chosen strong{font-family:var(--serif);font-weight:400;font-size:24px}
+.chosen .price{font-size:17px}
+.chosen .inline-link{font-size:14px}
+
+/* Listes cliquables (Soins PAYOT, Épilation) */
+a.payot-item{display:block;color:inherit;transition:background .25s}
+a.payot-item:hover{background:var(--opaline-mist)}
+a.payot-item:hover h2{color:var(--deep)}
+.payot-item{padding-left:14px;padding-right:14px;margin:0 -14px}
+.payot-text{display:block;color:var(--muted);max-width:44em}
+.payot-book,.epil-book{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);border-bottom:1px solid var(--opaline)}
+.epil-list{list-style:none;margin:0;padding:0}
+.epil-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:24px;padding:18px 14px;margin:0 -14px;font-size:17px;transition:background .25s}
+.epil-list a:hover{background:var(--opaline-mist)}
+.epil-list a:hover .epil-name{color:var(--deep)}
+.epil-list li{border-bottom:1px solid var(--line);padding:0}
+.epil-book{margin-top:0}
 
 /* ---------------------------------------------------------------- Pied de page */
 .footer{background:var(--opaline-soft);padding:70px var(--gutter) 28px;font-size:14px}
@@ -378,6 +396,9 @@ dialog p{color:var(--muted);font-size:15px}
 
   .field-row{grid-template-columns:1fr}
   .payot-head{flex-direction:column;gap:6px}
+  .epil-list a{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+  .epil-book{grid-column:2;justify-self:end}
+  .chosen{margin:-10px var(--gutter) 30px}
   .rows li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0}
   .rows .row-duration{grid-column:1;grid-row:2;text-align:left;font-size:13px}
   .rows li>.price{grid-column:2;grid-row:1}

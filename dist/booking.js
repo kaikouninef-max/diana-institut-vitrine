@@ -145,6 +145,14 @@
     q('#s-day').textContent = state.day ? longDate(state.day) : '—';
     q('#s-time').textContent = state.time ? state.time.replace(':', 'h') : '—';
     q('#s-price').textContent = o ? `${o.price}.–` : '—';
+    // Rappel du soin choisi en haut de la page
+    if (s && o) {
+      q('#chosen').hidden = false;
+      q('#chosen-name').textContent = s.options.length > 1 ? `${s.name} · ${o.label}` : s.name;
+      q('#chosen-price').textContent = `CHF ${o.price}.–`;
+      const cat = data.categories.find(c => c.id === s.cat);
+      if (cat?.page) q('#chosen-back').href = cat.page;
+    }
   }
 
   // ----- Envoi

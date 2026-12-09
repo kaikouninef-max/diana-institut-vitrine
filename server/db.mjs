@@ -42,9 +42,18 @@ export function openDb(file = DB_PATH) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
     CREATE INDEX IF NOT EXISTS bookings_day ON bookings(day);
+    CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
   `);
+  // Congés sur plusieurs jours : les jours d’un même congé partagent un groupe (ajouté aux bases existantes)
+  if (!db.prepare('PRAGMA table_info(bookings)').all().some(c => c.name === 'grp')) db.exec('ALTER TABLE bookings ADD COLUMN grp TEXT');
   return db;
 }
+
+export const getSetting = (db, key) => db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value ?? null;
+export const setSetting = (db, key, value) => db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(key, value);
 
 const hashWith = (password, salt) => scryptSync(String(password), salt, 64, { N: 16384, r: 8, p: 1 }).toString('hex');
 

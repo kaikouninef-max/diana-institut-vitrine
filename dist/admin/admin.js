@@ -48,6 +48,7 @@
   }
 
   // =================================================================== Agenda
+  const MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const DAYS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
   const DAYS_LONG = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
@@ -76,7 +77,9 @@
     const [s, e] = range(), a = state.anchor;
     if (state.view === 'day') return `${DAYS_LONG[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
     if (state.view === 'month') return `${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
-    return `${s.getDate()} ${MONTHS[s.getMonth()].slice(0, 4)}. – ${e.getDate()} ${MONTHS[e.getMonth()].slice(0, 4)}. ${e.getFullYear()}`;
+    return s.getMonth() === e.getMonth()
+      ? `${s.getDate()} – ${e.getDate()} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`
+      : `${s.getDate()} ${MONTHS_SHORT[s.getMonth()]} – ${e.getDate()} ${MONTHS_SHORT[e.getMonth()]} ${e.getFullYear()}`;
   }
 
   async function load() {
@@ -113,7 +116,7 @@
   function eventEl(b, compact = false) {
     const cls = ['event', `is-${b.status}`, b.kind === 'block' ? 'is-block' : '', !b.seen && b.status !== 'cancelled' ? 'is-new' : ''].join(' ');
     return h('button', { type: 'button', class: cls, onclick: () => openDetail(b), 'aria-label': `${hm(b.time)} ${b.kind === 'block' ? (b.note || 'Indisponible') : `${b.name}, ${b.soin_name}`}` },
-      h('span', { class: 'event-time' }, `${hm(b.time)}${compact ? '' : ` – ${hm(b.end)}`}`),
+      h('span', { class: 'event-time' }, b.minutes >= 1440 ? 'Toute la journée' : `${hm(b.time)}${compact ? '' : ` – ${hm(b.end)}`}`),
       h('span', { class: 'event-title' }, b.kind === 'block' ? (b.note || 'Indisponible') : b.name),
       !compact && b.kind === 'booking' ? h('span', { class: 'event-sub' }, `${b.soin_name} · ${b.option_label}`) : null);
   }
@@ -139,7 +142,8 @@
       list.forEach(b => {
         const s = toMin(b.time);
         const el = eventEl(b, b.minutes < 40);
-        Object.assign(el.style, { top: `${(Math.max(s, START) - START) * PX}px`, height: `${Math.max(b.minutes * PX - 2, 20)}px`, left: `calc(${(b._lane / lanes.length) * 100}% + 2px)`, width: `calc(${100 / lanes.length}% - 4px)` });
+        const top = Math.max(s, START), bottom = Math.min(s + b.minutes, END);
+        Object.assign(el.style, { top: `${(top - START) * PX}px`, height: `${Math.max((bottom - top) * PX - 2, 20)}px`, left: `calc(${(b._lane / lanes.length) * 100}% + 2px)`, width: `calc(${100 / lanes.length}% - 4px)` });
         col.append(el);
       });
       if (day === todayIso) { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); if (m >= START && m <= END) col.append(h('span', { class: 'now-line', style: { top: `${(m - START) * PX}px` } })); }
@@ -176,7 +180,7 @@
     Object.entries(byDay).forEach(([day, list]) => {
       view.append(h('section', { class: 'list-day' }, h('h2', {}, longDate(day)),
         h('div', { class: 'list-rows' }, ...list.map(b => h('button', { type: 'button', class: `list-row is-${b.status} ${b.kind === 'block' ? 'is-block' : ''} ${!b.seen && b.status !== 'cancelled' ? 'is-new' : ''}`, onclick: () => openDetail(b) },
-          h('span', { class: 'lr-time' }, `${hm(b.time)} – ${hm(b.end)}`),
+          h('span', { class: 'lr-time' }, b.minutes >= 1440 ? 'Journée' : `${hm(b.time)} – ${hm(b.end)}`),
           h('span', { class: 'lr-name' }, b.kind === 'block' ? 'Créneau bloqué' : b.name),
           h('span', { class: 'lr-soin' }, b.kind === 'block' ? (b.note || '') : `${b.soin_name} · ${b.option_label}`),
           h('span', { class: 'lr-price' }, b.price ? `CHF ${b.price}.–` : ''),
@@ -207,7 +211,7 @@
       h('h2', {}, isBlock ? (b.note || 'Indisponible') : b.name),
       h('span', { class: `badge is-${b.status}` }, STATUS[b.status]),
       h('dl', { class: 'detail-list' },
-        row('Date', `${longDate(b.day)}, ${hm(b.time)} – ${hm(b.end)}`),
+        row('Date', b.minutes >= 1440 ? `${longDate(b.day)}, toute la journée${b.groupDays > 1 ? ` (congé de ${b.groupDays} jours)` : ''}` : `${longDate(b.day)}, ${hm(b.time)} – ${hm(b.end)}`),
         !isBlock && row('Soin', `${b.soin_name} · ${b.option_label}`),
         !isBlock && row('Prix', b.price ? `CHF ${b.price}.–` : ''),
         !isBlock && row('Téléphone', b.phone ? h('a', { href: `tel:${b.phone.replace(/[^+0-9]/g, '')}` }, b.phone) : ''),
@@ -218,7 +222,8 @@
         !isBlock && b.status !== 'confirmed' ? h('button', { type: 'button', class: 'ghost-button', onclick: () => patch(b, { status: 'confirmed' }) }, 'Remettre en confirmé') : null,
         !isBlock && b.status === 'confirmed' ? h('button', { type: 'button', class: 'ghost-button', onclick: () => patch(b, { status: 'done' }) }, 'Marquer effectué') : null,
         !isBlock && b.status !== 'cancelled' ? h('button', { type: 'button', class: 'ghost-button danger', onclick: () => { if (confirm(`Annuler le rendez-vous de ${b.name} ? Le créneau redeviendra disponible en ligne.`)) patch(b, { status: 'cancelled' }); } }, 'Annuler le rendez-vous') : null,
-        h('button', { type: 'button', class: 'ghost-button danger', onclick: () => remove(b) }, isBlock ? 'Débloquer le créneau' : 'Supprimer définitivement')));
+        isBlock && b.groupDays > 1 ? h('button', { type: 'button', class: 'ghost-button danger', onclick: () => remove(b, true) }, `Supprimer tout le congé (${b.groupDays} jours)`) : null,
+        h('button', { type: 'button', class: 'ghost-button danger', onclick: () => remove(b) }, isBlock ? (b.groupDays > 1 ? 'Débloquer ce jour seulement' : 'Débloquer') : 'Supprimer définitivement')));
     detail.showModal();
     if (!b.seen) api(`/api/admin/bookings/${b.id}`, { method: 'PATCH', body: JSON.stringify({ note: b.note ?? '' }) }).then(() => { b.seen = 1; }).catch(() => {});
   }
@@ -226,10 +231,10 @@
     try { await api(`/api/admin/bookings/${b.id}`, { method: 'PATCH', body: JSON.stringify(changes) }); detail.close(); load(); }
     catch (ex) { alert(ex.message); }
   }
-  async function remove(b) {
-    const msg = b.kind === 'block' ? 'Débloquer ce créneau ?' : `Supprimer définitivement le rendez-vous de ${b.name} ? Cette action est irréversible.`;
+  async function remove(b, all = false) {
+    const msg = b.kind === 'block' ? (all ? `Supprimer tout le congé (${b.groupDays} jours) ? Les créneaux redeviendront réservables.` : 'Débloquer ? Le créneau redeviendra réservable en ligne.') : `Supprimer définitivement le rendez-vous de ${b.name} ? Cette action est irréversible.`;
     if (!confirm(msg)) return;
-    try { await api(`/api/admin/bookings/${b.id}`, { method: 'DELETE' }); detail.close(); load(); }
+    try { await api(`/api/admin/bookings/${b.id}${all ? '?all=1' : ''}`, { method: 'DELETE' }); detail.close(); load(); }
     catch (ex) { alert(ex.message); }
   }
 
@@ -247,19 +252,32 @@
     aForm.kind.value = kind;
     formDialog.classList.toggle('is-block', kind === 'block');
     q('#form-kind-label').textContent = kind === 'block' ? 'INDISPONIBILITÉ' : 'NOUVEAU RENDEZ-VOUS';
-    q('#form-title').textContent = kind === 'block' ? 'Bloquer un créneau' : 'Ajouter un rendez-vous';
+    q('#form-title').textContent = kind === 'block' ? 'Congé ou créneau bloqué' : 'Ajouter un rendez-vous';
     q('#a-note-label').textContent = kind === 'block' ? 'Motif (ex. congé, formation)' : 'Note';
     q('#form-error').textContent = '';
     aForm.day.value = preset.day || iso(state.anchor);
     aForm.time.value = preset.time || '09:00';
+    aForm.dayTo.value = aForm.day.value;
+    if (kind === 'block') aForm.span.value = preset.time ? 'hours' : 'days';
+    syncSpan();
     if (state.services) fillAdminOptions();
     formDialog.showModal();
   }
+  // Congé (journées entières) ou quelques heures
+  function syncSpan() {
+    const days = aForm.kind.value === 'block' && aForm.span.value === 'days';
+    formDialog.classList.toggle('is-days', days);
+    q('#a-day-label').textContent = days ? 'Du' : 'Date';
+    aForm.time.required = !days;
+  }
+  aForm.querySelectorAll('[name=span]').forEach(r => r.addEventListener('change', syncSpan));
+  aForm.day.addEventListener('change', () => { if (!aForm.dayTo.value || aForm.dayTo.value < aForm.day.value) aForm.dayTo.value = aForm.day.value; });
   aForm.addEventListener('submit', async e => {
     e.preventDefault();
     const fd = new FormData(aForm), kind = fd.get('kind');
     const payload = { kind, day: fd.get('day'), time: fd.get('time'), note: fd.get('note'), force: !!fd.get('force') };
-    if (kind === 'block') payload.minutes = Number(fd.get('minutes'));
+    if (kind === 'block' && fd.get('span') === 'days') Object.assign(payload, { allDay: true, dayTo: fd.get('dayTo') || fd.get('day') });
+    else if (kind === 'block') payload.minutes = Number(fd.get('minutes'));
     else Object.assign(payload, { soin: fd.get('soin'), f: Number(fd.get('f')), name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email') });
     try {
       await api('/api/admin/bookings', { method: 'POST', body: JSON.stringify(payload) });
@@ -284,6 +302,24 @@
   qa('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
   q('#new-booking').addEventListener('click', () => openForm('booking'));
   q('#new-block').addEventListener('click', () => openForm('block'));
+  const sync = q('#sync-dialog');
+  function showLink(url) {
+    q('#sync-url').value = url;
+    q('#sync-add').href = url.replace(/^https?:/, 'webcal:');
+  }
+  q('#open-sync').addEventListener('click', async () => {
+    try { showLink((await api('/api/admin/calendar-link')).url); sync.showModal(); } catch (ex) { alert(ex.message); }
+  });
+  q('#sync-copy').addEventListener('click', async () => {
+    const input = q('#sync-url');
+    try { await navigator.clipboard.writeText(input.value); } catch { input.select(); document.execCommand('copy'); }
+    q('#sync-copy').textContent = 'Copié ✓';
+    setTimeout(() => { q('#sync-copy').textContent = 'Copier'; }, 2000);
+  });
+  q('#sync-reset').addEventListener('click', async () => {
+    if (!confirm('Créer un nouveau lien ? Les appareils abonnés avec l’ancien lien ne recevront plus les mises à jour : il faudra s’abonner à nouveau.')) return;
+    try { showLink((await api('/api/admin/calendar-link', { method: 'POST', body: '{}' })).url); } catch (ex) { alert(ex.message); }
+  });
   q('#logout').addEventListener('click', async () => { await api('/api/admin/logout', { method: 'POST', body: '{}' }).catch(() => {}); location.href = 'login.html'; });
   qa('.admin-dialog').forEach(d => {
     d.querySelector('.dialog-close').addEventListener('click', () => d.close());

@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfcfa">
   <title>Prendre rendez-vous · Diana — Institut de beauté Lausanne</title>
-  <meta name="description" content="Prenez rendez-vous à l’Institut de beauté Diana, place Saint-François à Lausanne, au 021 323 94 43.">
+  <meta name="description" content="Prenez rendez-vous en ligne à l’Institut de beauté Diana, place Saint-François à Lausanne.">
   <meta property="og:title" content="Prendre rendez-vous · Diana — Institut de beauté">
-  <meta property="og:description" content="Prenez rendez-vous à l’Institut de beauté Diana, place Saint-François à Lausanne, au 021 323 94 43.">
+  <meta property="og:description" content="Prenez rendez-vous en ligne à l’Institut de beauté Diana, place Saint-François à Lausanne.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kaikouninef-max.github.io/diana-institut-vitrine/assets/portrait.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/italiana.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=259d5373">
+  <link rel="stylesheet" href="style.css?v=6f1830fa">
   <script src="app.js?v=e4f2f2dc" defer></script>
+  <script src="booking.js?v=6b265f89" defer></script>
 </head>
 <body class="page-booking">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -26,15 +27,68 @@
   <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation mobile" inert><a href="index.html">Accueil</a><a href="soins-payot.html">Soins PAYOT</a><a href="epilation.html">Épilation</a><a href="contact.html">Contact</a><a class="btn" href="reserver.html">Prendre rendez-vous</a><a class="mobile-phone" href="tel:+41213239443">021 323 94 43</a></nav>
   <main id="contenu">
     <section class="page-head" aria-labelledby="page-title">
-      <p class="kicker reveal">Sur rendez-vous uniquement</p>
+      <p class="kicker reveal">Réservation en ligne</p>
       <h1 id="page-title" class="reveal">Prendre <em>rendez-vous</em></h1>
-      <p class="lead reveal">L’institut vous reçoit uniquement sur rendez-vous.<br>Appelez-nous : nous trouvons ensemble le moment qui vous convient.</p>
+      <p class="lead reveal">Choisissez le jour, puis l’heure.<br>Une question ? <a class="inline-link" href="tel:+41213239443">021 323 94 43</a></p>
     </section>
-    <section class="rdv-phone" aria-label="Prendre rendez-vous par téléphone">
-      <a class="rdv-phone-number reveal" href="tel:+41213239443">021 323 94 43</a>
-      <div class="actions reveal"><a class="btn" href="tel:+41213239443">Appeler l’institut</a></div>
-      <p class="note reveal">Institut de beauté Diana · Place Saint-François 6, 1003 Lausanne · <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Institut+de+beaut%C3%A9+Diana+Place+Saint-Fran%C3%A7ois+6+1003+Lausanne" target="_blank" rel="noopener noreferrer">Itinéraire</a></p>
+    <p class="chosen" id="chosen" hidden><span class="chosen-label">Votre soin</span><strong id="chosen-name"></strong><span class="price" id="chosen-price"></span><a class="inline-link" id="chosen-back" href="soins-payot.html">Changer de soin</a></p>
+    <section class="booking" aria-label="Réservation">
+      <p class="booking-offline" id="booking-offline" role="alert" hidden>La réservation en ligne est momentanément indisponible. Appelez l’institut au <a href="tel:+41213239443">021 323 94 43</a> : l’équipe vous propose un créneau.</p>
+      <form class="booking-grid" id="booking-form" novalidate>
+        <div class="booking-steps">
+          <fieldset class="booking-step"><legend><span class="step-num">1</span>Votre soin</legend>
+            <div class="field-row">
+              <div class="field"><label for="b-soin">Soin</label><div class="select-wrap"><select id="b-soin" name="soin"><optgroup label="Soins PAYOT"><option value="la-pause-payot">La Pause PAYOT</option><option value="gym-beaute-signature-42-mouvements">Gym Beauté Signature – 42 mouvements</option><option value="gym-beaute-active">Gym Beauté Active</option><option value="l-essentielle-sur-mesure">L’Essentielle – Sur mesure</option><option value="l-eclat-my-payot">L’Éclat – My PAYOT</option><option value="la-fraicheur-hydra-24">La Fraîcheur – Hydra 24+</option><option value="la-purete-pate-grise">La Pureté – Pâte Grise</option><option value="la-douceur-peaux-sensibles">La Douceur – Peaux sensibles</option><option value="la-generosite-nourrissant">La Générosité – Nourrissant</option><option value="la-finesse-lisse">La Finesse – LISSE</option><option value="la-fermete-roselift">La Fermeté – ROSELIFT</option><option value="le-supreme-payot">Le Suprême PAYOT</option><option value="le-prestige-payot">Le Prestige PAYOT</option><option value="le-rituel-signature-visage-corps">Le Rituel Signature – Visage + Corps</option><option value="instants-particuliers">Instants particuliers</option></optgroup><optgroup label="Épilation"><option value="epilation-sourcils">Sourcils</option><option value="epilation-levre-superieure">Lèvre supérieure</option><option value="epilation-menton">Menton</option><option value="epilation-levre-menton-sourcils">Lèvre + Menton + Sourcils</option><option value="epilation-aisselles">Aisselles</option><option value="epilation-bikini-simple">Bikini simple</option><option value="epilation-bikini-bresilien">Bikini brésilien</option><option value="epilation-bikini-integral">Bikini intégral</option><option value="epilation-demi-jambes">Demi-jambes</option><option value="epilation-jambes-completes">Jambes complètes</option><option value="epilation-bras-complets">Bras complets</option><option value="epilation-avant-bras">Avant-bras</option><option value="epilation-ventre">Ventre</option></optgroup></select></div></div>
+              <div class="field"><label for="b-f">Formule</label><div class="select-wrap"><select id="b-f" name="f"></select></div></div>
+            </div>
+          </fieldset>
+          <fieldset class="booking-step"><legend><span class="step-num">2</span>Le jour</legend>
+            <div class="calendar" id="calendar">
+              <div class="calendar-head"><button type="button" class="cal-nav" id="cal-prev" aria-label="Mois précédent">←</button><p class="calendar-title" id="cal-title" aria-live="polite"></p><button type="button" class="cal-nav" id="cal-next" aria-label="Mois suivant">→</button></div>
+              <div class="calendar-days" aria-hidden="true"><span>lun</span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span></div>
+              <div class="calendar-grid" id="cal-grid" role="group" aria-label="Jours du mois"></div>
+              <p class="calendar-legend"><span class="dot dot-free"></span>Disponible <span class="dot dot-off"></span>Complet ou fermé</p>
+            </div>
+          </fieldset>
+          <fieldset class="booking-step"><legend><span class="step-num">3</span>L’heure</legend>
+            <p class="slots-hint" id="slots-hint" aria-live="polite">Choisissez d’abord un jour dans le calendrier.</p>
+            <div class="slots" id="slots" role="group" aria-label="Horaires disponibles"></div>
+          </fieldset>
+          <fieldset class="booking-step"><legend><span class="step-num">4</span>Vos coordonnées</legend>
+            <div class="field-row">
+              <div class="field"><label for="b-name">Prénom et nom *</label><input id="b-name" name="name" autocomplete="name" maxlength="80" required></div>
+              <div class="field"><label for="b-phone">Téléphone *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required></div>
+            </div>
+            <div class="field"><label for="b-email">E-mail <span class="optional">(facultatif)</span></label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="254"></div>
+            <div class="field"><label for="b-note">Un mot pour l’institut <span class="optional">(facultatif)</span></label><textarea id="b-note" name="note" rows="3" maxlength="500" placeholder="Grossesse, allergie, peau sensible, première visite…"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="b-website">Ne pas remplir</label><input id="b-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <label class="check"><input type="checkbox" name="accept" id="b-accept" required><span>J’ai noté que toute annulation doit se faire au moins 48 h avant le rendez-vous, sinon le soin est dû.</span></label>
+          </fieldset>
+        </div>
+        <aside class="booking-summary" aria-labelledby="summary-title">
+          <p class="kicker" id="summary-title">Votre rendez-vous</p>
+          <dl class="summary-list">
+            <div><dt>Soin</dt><dd id="s-soin">—</dd></div>
+            <div><dt>Formule</dt><dd id="s-f">—</dd></div>
+            <div><dt>Date</dt><dd id="s-day">—</dd></div>
+            <div><dt>Heure</dt><dd id="s-time">—</dd></div>
+          </dl>
+          <p class="summary-price"><span class="price price-lg">CHF <span id="s-price">—</span></span></p>
+          <p class="form-error" id="booking-error" role="alert"></p>
+          <button class="btn btn-block book-button" type="submit" id="booking-submit">Confirmer le rendez-vous</button>
+          <ul class="summary-notes"><li>Bilan de peau offert</li><li>Sur rendez-vous uniquement</li><li>Annulation 48 h avant, sinon soin dû</li></ul>
+          <p class="summary-address">Place Saint-François 6, 1003 Lausanne</p>
+        </aside>
+      </form>
+      <div class="booking-success" id="booking-success" tabindex="-1" hidden>
+        <p class="kicker">Rendez-vous enregistré</p>
+        <h2>Merci, à très <em>bientôt.</em></h2>
+        <p class="lead" id="success-text"></p>
+        <p>Référence : <strong id="success-ref"></strong>. Gardez-la pour toute modification.<br>Un empêchement ? Appelez le <a class="inline-link" href="tel:+41213239443">021 323 94 43</a> au moins 48 h avant.</p>
+        <div class="actions"><a class="btn" href="index.html">Retour à l’accueil</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Institut+de+beaut%C3%A9+Diana+Place+Saint-Fran%C3%A7ois+6+1003+Lausanne" target="_blank" rel="noopener noreferrer">Voir l’itinéraire</a></div>
+      </div>
     </section>
+    <script type="application/json" id="services-json">{"categories":[{"id":"visage","name":"Soins PAYOT","page":"soins-payot.html"},{"id":"epilation","name":"Épilation","page":"epilation.html"}],"soins":[{"slug":"la-pause-payot","cat":"visage","name":"La Pause PAYOT","showDuration":true,"options":[{"label":"Soin 30 min","minutes":30,"price":95}]},{"slug":"gym-beaute-signature-42-mouvements","cat":"visage","name":"Gym Beauté Signature – 42 mouvements","showDuration":true,"options":[{"label":"Soin 30 min","minutes":30,"price":110}]},{"slug":"gym-beaute-active","cat":"visage","name":"Gym Beauté Active","showDuration":true,"options":[{"label":"Soin 30 min","minutes":30,"price":110}]},{"slug":"l-essentielle-sur-mesure","cat":"visage","name":"L’Essentielle – Sur mesure","showDuration":true,"options":[{"label":"Soin 60 min","minutes":60,"price":165}]},{"slug":"l-eclat-my-payot","cat":"visage","name":"L’Éclat – My PAYOT","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":195}]},{"slug":"la-fraicheur-hydra-24","cat":"visage","name":"La Fraîcheur – Hydra 24+","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":195}]},{"slug":"la-purete-pate-grise","cat":"visage","name":"La Pureté – Pâte Grise","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":195}]},{"slug":"la-douceur-peaux-sensibles","cat":"visage","name":"La Douceur – Peaux sensibles","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":195}]},{"slug":"la-generosite-nourrissant","cat":"visage","name":"La Générosité – Nourrissant","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":195}]},{"slug":"la-finesse-lisse","cat":"visage","name":"La Finesse – LISSE","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":210}]},{"slug":"la-fermete-roselift","cat":"visage","name":"La Fermeté – ROSELIFT","showDuration":true,"options":[{"label":"Soin 75 min","minutes":75,"price":220}]},{"slug":"le-supreme-payot","cat":"visage","name":"Le Suprême PAYOT","showDuration":true,"options":[{"label":"Soin 90 min","minutes":90,"price":280}]},{"slug":"le-prestige-payot","cat":"visage","name":"Le Prestige PAYOT","showDuration":true,"options":[{"label":"Soin 90 min","minutes":90,"price":320}]},{"slug":"le-rituel-signature-visage-corps","cat":"visage","name":"Le Rituel Signature – Visage + Corps","showDuration":true,"options":[{"label":"Soin 120 min","minutes":120,"price":390}]},{"slug":"instants-particuliers","cat":"visage","name":"Instants particuliers","showDuration":true,"options":[{"label":"Patchs stimulants yeux","minutes":15,"price":35},{"label":"Modelage relaxant du crâne","minutes":15,"price":35},{"label":"Gestuelle délassante des mains","minutes":15,"price":35},{"label":"Gestuelle réconfortante des pieds","minutes":15,"price":35},{"label":"Rouleau de quartz raffermissant","minutes":15,"price":35},{"label":"Geste expert belle peau","minutes":15,"price":45},{"label":"Masque collagène infusé","minutes":15,"price":55}]},{"slug":"epilation-sourcils","cat":"epilation","name":"Sourcils","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":30}]},{"slug":"epilation-levre-superieure","cat":"epilation","name":"Lèvre supérieure","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":25}]},{"slug":"epilation-menton","cat":"epilation","name":"Menton","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":25}]},{"slug":"epilation-levre-menton-sourcils","cat":"epilation","name":"Lèvre + Menton + Sourcils","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":65}]},{"slug":"epilation-aisselles","cat":"epilation","name":"Aisselles","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":35}]},{"slug":"epilation-bikini-simple","cat":"epilation","name":"Bikini simple","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":45}]},{"slug":"epilation-bikini-bresilien","cat":"epilation","name":"Bikini brésilien","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":55}]},{"slug":"epilation-bikini-integral","cat":"epilation","name":"Bikini intégral","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":75}]},{"slug":"epilation-demi-jambes","cat":"epilation","name":"Demi-jambes","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":65}]},{"slug":"epilation-jambes-completes","cat":"epilation","name":"Jambes complètes","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":45,"price":95}]},{"slug":"epilation-bras-complets","cat":"epilation","name":"Bras complets","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":65}]},{"slug":"epilation-avant-bras","cat":"epilation","name":"Avant-bras","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":30,"price":45}]},{"slug":"epilation-ventre","cat":"epilation","name":"Ventre","showDuration":false,"options":[{"label":"Épilation à la cire","minutes":15,"price":30}]}]}</script>
   </main>
   <footer class="footer">
     <div class="footer-inner">

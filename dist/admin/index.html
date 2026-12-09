@@ -6,20 +6,20 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Agenda · Espace institut Diana</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=259d5373">
-  <link rel="stylesheet" href="admin.css?v=0db29f49">
-  <script src="admin.js?v=57b709ff" defer></script>
+  <link rel="stylesheet" href="../style.css?v=6f1830fa">
+  <link rel="stylesheet" href="admin.css?v=cb2e3a9b">
+  <script src="admin.js?v=cbfa7086" defer></script>
 </head>
 <body class="admin-body">
   <header class="admin-header">
     <a class="brand" href="../index.html" aria-label="Voir le site"><span class="brand-name">diana<span class="brand-dot">.</span></span><small>ESPACE INSTITUT</small></a>
-    <div class="admin-user"><span id="admin-user"></span><button class="ghost-button" id="logout" type="button">Se déconnecter</button></div>
+    <div class="admin-user"><button class="ghost-button" id="open-sync" type="button">Synchroniser avec l’iPhone</button><span id="admin-user"></span><button class="ghost-button" id="logout" type="button">Se déconnecter</button></div>
   </header>
   <main class="admin-main" id="contenu">
     <div class="admin-toolbar">
       <div class="admin-nav"><button type="button" class="cal-nav" id="prev" aria-label="Période précédente">←</button><button type="button" class="ghost-button" id="today">Aujourd’hui</button><button type="button" class="cal-nav" id="next" aria-label="Période suivante">→</button><h1 id="range-title"></h1></div>
       <div class="admin-views" role="group" aria-label="Affichage"><button type="button" data-view="day">Jour</button><button type="button" data-view="week">Semaine</button><button type="button" data-view="month">Mois</button><button type="button" data-view="list">Liste</button></div>
-      <div class="admin-actions"><button type="button" class="ghost-button" id="new-block">Bloquer un créneau</button><button type="button" class="book-button" id="new-booking">+ Rendez-vous</button></div>
+      <div class="admin-actions"><button type="button" class="ghost-button" id="new-block">Congé / bloquer</button><button type="button" class="book-button" id="new-booking">+ Rendez-vous</button></div>
     </div>
     <div class="admin-stats" id="stats" aria-live="polite"></div>
     <div class="admin-unseen" id="unseen" hidden></div>
@@ -35,10 +35,15 @@
         <div class="field"><label for="a-soin">Soin</label><div class="select-wrap"><select id="a-soin" name="soin"></select></div></div>
         <div class="field"><label for="a-f">Formule</label><div class="select-wrap"><select id="a-f" name="f"></select></div></div>
       </div>
+      <div class="block-only block-mode" role="radiogroup" aria-label="Type d’indisponibilité">
+        <label><input type="radio" name="span" value="days" checked><span>Journée(s) entière(s)<small>congé, vacances, fermeture</small></span></label>
+        <label><input type="radio" name="span" value="hours"><span>Quelques heures<small>rendez-vous perso, formation</small></span></label>
+      </div>
       <div class="field-row">
-        <div class="field"><label for="a-day">Date</label><input id="a-day" name="day" type="date" required></div>
-        <div class="field"><label for="a-time">Heure</label><input id="a-time" name="time" type="time" step="300" required></div>
-        <div class="field block-only"><label for="a-minutes">Durée (min)</label><input id="a-minutes" name="minutes" type="number" min="5" max="720" step="5" value="60"></div>
+        <div class="field"><label for="a-day" id="a-day-label">Date</label><input id="a-day" name="day" type="date" required></div>
+        <div class="field days-only"><label for="a-day-to">Jusqu’au (inclus)</label><input id="a-day-to" name="dayTo" type="date"></div>
+        <div class="field hours-only"><label for="a-time">Heure</label><input id="a-time" name="time" type="time" step="300" required></div>
+        <div class="field block-only hours-only"><label for="a-minutes">Durée (min)</label><input id="a-minutes" name="minutes" type="number" min="5" max="720" step="5" value="60"></div>
       </div>
       <div class="booking-only">
         <div class="field-row"><div class="field"><label for="a-name">Client·e</label><input id="a-name" name="name" maxlength="80"></div><div class="field"><label for="a-phone">Téléphone</label><input id="a-phone" name="phone" type="tel" maxlength="25"></div></div>
@@ -47,8 +52,22 @@
       <div class="field"><label for="a-note" id="a-note-label">Note</label><textarea id="a-note" name="note" rows="2" maxlength="500"></textarea></div>
       <label class="check"><input type="checkbox" name="force"><span>Forcer même si le créneau chevauche un autre rendez-vous</span></label>
       <p class="form-error" id="form-error" role="alert"></p>
-      <button class="book-button" type="submit">Enregistrer <span aria-hidden="true">↗</span></button>
+      <button class="book-button" type="submit">Enregistrer</button>
     </form>
+  </dialog>
+  <dialog id="sync-dialog" class="admin-dialog"><button class="dialog-close" type="button" aria-label="Fermer">×</button>
+    <p class="eyebrow">CALENDRIER DE L’IPHONE</p>
+    <h2>Voir vos rendez-vous sur l’iPhone</h2>
+    <p class="sync-intro">Abonnez votre iPhone (ou votre Mac) à l’agenda du site : chaque réservation et chaque congé y apparaît et se met à jour automatiquement.</p>
+    <a class="book-button sync-add" id="sync-add" href="#">Ajouter au Calendrier de l’iPhone</a>
+    <ol class="sync-steps">
+      <li>Ouvrez cette page <strong>sur votre iPhone</strong> (Safari) et touchez le bouton ci-dessus.</li>
+      <li>Touchez <strong>« S’abonner »</strong>, puis <strong>« Ajouter »</strong>.</li>
+      <li>C’est tout : un calendrier « Institut Diana — Rendez-vous » apparaît dans l’app Calendrier.</li>
+    </ol>
+    <p class="sync-manual">Autre méthode : Réglages → Calendrier → Comptes → Ajouter un compte → Autre → <em>Ajouter un calendrier avec abonnement</em>, et collez ce lien :</p>
+    <div class="sync-link"><input id="sync-url" readonly aria-label="Lien d’abonnement"><button type="button" class="ghost-button" id="sync-copy">Copier</button></div>
+    <p class="muted-note">Ce lien est personnel : il donne accès aux noms et téléphones de vos clientes. Ne le partagez pas. En cas de doute, <button type="button" class="link-button" id="sync-reset">créez un nouveau lien</button> (l’ancien cessera de fonctionner).</p>
   </dialog>
 
 </body>

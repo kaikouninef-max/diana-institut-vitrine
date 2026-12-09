@@ -5,9 +5,10 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { soins, agenda } from './data/soins.mjs';
-import { openDb, verifyAdmin, createSession, sessionAdmin, deleteSession, adminCount } from './server/db.mjs';
+import { openDb, verifyAdmin, createSession, sessionAdmin, deleteSession, adminCount, getSetting, setSetting } from './server/db.mjs';
+import { calendarFeed } from './server/ics.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -59,7 +60,7 @@ function availability(day, minutes) {
 const findOption = (slug, idx) => { const s = soins.find(x => x.slug === slug); const o = s?.options[Number(idx)]; return s && o ? { s, o } : null; };
 
 // ------------------------------------------------------------------ Outils HTTP
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.ico': 'image/x-icon' };
+const MIME = { '.ics': 'text/calendar; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.ico': 'image/x-icon' };
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -114,19 +115,42 @@ function contactFields(body, required) {
   return { name, phone, email, note };
 }
 const newRef = () => 'D-' + randomBytes(4).toString('hex').toUpperCase();
-const publicBooking = b => ({ ...b, time: hhmm(b.start_min), end: hhmm(b.start_min + b.minutes) });
+const publicBooking = b => ({ ...b, time: hhmm(b.start_min), end: hhmm(b.start_min + b.minutes), groupDays: b.grp ? db.prepare('SELECT COUNT(*) n FROM bookings WHERE grp = ?').get(b.grp).n : 0 });
 
 function insertBooking(row, checkConflict) {
   db.exec('BEGIN IMMEDIATE');
   try {
     if (checkConflict && !checkConflict()) { db.exec('ROLLBACK'); return null; }
     const ref = newRef();
-    const r = db.prepare(`INSERT INTO bookings (ref, kind, soin_slug, option_index, soin_name, option_label, price, day, start_min, minutes, name, phone, email, note, status, source, seen)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?)`)
-      .run(ref, row.kind, row.soin_slug ?? null, row.option_index ?? null, row.soin_name ?? null, row.option_label ?? null, row.price ?? null, row.day, row.start_min, row.minutes, row.name ?? null, row.phone ?? null, row.email ?? null, row.note ?? null, row.source, row.source === 'admin' ? 1 : 0);
+    const r = db.prepare(`INSERT INTO bookings (ref, kind, soin_slug, option_index, soin_name, option_label, price, day, start_min, minutes, name, phone, email, note, status, source, seen, grp)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, ?)`)
+      .run(ref, row.kind, row.soin_slug ?? null, row.option_index ?? null, row.soin_name ?? null, row.option_label ?? null, row.price ?? null, row.day, row.start_min, row.minutes, row.name ?? null, row.phone ?? null, row.email ?? null, row.note ?? null, row.source, row.source === 'admin' ? 1 : 0, row.grp ?? null);
     db.exec('COMMIT');
     return db.prepare('SELECT * FROM bookings WHERE id = ?').get(r.lastInsertRowid);
   } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+// ------------------------------------------------------------------ Abonnement calendrier (iPhone)
+// Lien secret : quiconque le connaît voit l’agenda (noms et téléphones des clientes) → à garder pour soi.
+function calendarToken(reset = false) {
+  let t = reset ? null : getSetting(db, 'calendar_token');
+  if (!t) { t = randomBytes(24).toString('base64url'); setSetting(db, 'calendar_token', t); }
+  return t;
+}
+function publicOrigin(req) {
+  if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/$/, '');
+  return `${secure(req) ? 'https' : 'http'}://${req.headers.host}`;
+}
+const calendarUrl = req => `${publicOrigin(req)}/agenda/${calendarToken()}.ics`;
+function serveCalendar(req, res, token) {
+  const expected = getSetting(db, 'calendar_token');
+  const a = Buffer.from(String(token)), b = Buffer.from(String(expected || ''));
+  if (!expected || a.length !== b.length || !timingSafeEqual(a, b)) return send(res, 404, 'Introuvable', { 'Content-Type': 'text/plain; charset=utf-8' });
+  const today = nowLocal().day;
+  const from = new Date((dayNum(today) - 60) * 86400000).toISOString().slice(0, 10);
+  const to = new Date((dayNum(today) + 400) * 86400000).toISOString().slice(0, 10);
+  const rows = db.prepare(`SELECT * FROM bookings WHERE day BETWEEN ? AND ? AND status != 'cancelled' ORDER BY day, start_min`).all(from, to);
+  return send(res, 200, calendarFeed(rows, { host: String(req.headers.host || 'diana').replace(/:\d+$/, '') }), { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
 }
 
 // ------------------------------------------------------------------ API
@@ -191,7 +215,7 @@ async function api(req, res, url) {
     const admin = sessionAdmin(db, cookies(req)[COOKIE]);
     if (!admin) return fail(res, 401, 'Session expirée. Merci de vous reconnecter.');
 
-    if (p === '/api/admin/me' && m === 'GET') return json(res, 200, { username: admin.username, unseen: db.prepare("SELECT COUNT(*) n FROM bookings WHERE seen = 0 AND status != 'cancelled'").get().n });
+    if (p === '/api/admin/me' && m === 'GET') return json(res, 200, { username: admin.username, unseen: db.prepare("SELECT COUNT(*) n FROM bookings WHERE seen = 0 AND kind = 'booking' AND status != 'cancelled'").get().n });
 
     if (p === '/api/admin/bookings' && m === 'GET') {
       const from = url.searchParams.get('from'), to = url.searchParams.get('to');
@@ -201,6 +225,20 @@ async function api(req, res, url) {
     }
     if (p === '/api/admin/bookings' && m === 'POST') {
       const body = await readJson(req);
+      // Congé : une ou plusieurs journées entières
+      if (body.kind === 'block' && body.allDay) {
+        const first = body.day, last = body.dayTo || body.day;
+        if (!validDay(first) || !validDay(last) || dayNum(last) < dayNum(first)) return fail(res, 400, 'Dates invalides.');
+        if (dayNum(last) - dayNum(first) > 92) return fail(res, 400, 'Un congé peut durer au plus 3 mois. Créez-en plusieurs si besoin.');
+        const days = [];
+        for (let d = dayNum(first); d <= dayNum(last); d++) days.push(new Date(d * 86400000).toISOString().slice(0, 10));
+        const clash = db.prepare(`SELECT day, name FROM bookings WHERE kind = 'booking' AND status != 'cancelled' AND day BETWEEN ? AND ? ORDER BY day, start_min`).all(first, last);
+        if (clash.length && !body.force) return fail(res, 409, `${clash.length} rendez-vous déjà prévu${clash.length > 1 ? 's' : ''} pendant ce congé (${clash.slice(0, 3).map(c => c.day.split('-').reverse().join('.')).join(', ')}${clash.length > 3 ? '…' : ''}). Annulez-le${clash.length > 1 ? 's' : ''} d’abord, ou cochez « forcer ».`);
+        const grp = 'G-' + randomBytes(4).toString('hex');
+        const note = clean(body.note, 200) || 'Congé';
+        for (const day of days) insertBooking({ kind: 'block', day, start_min: 0, minutes: 1440, note, source: 'admin', grp });
+        return json(res, 201, { days: days.length });
+      }
       if (!validDay(body.day) || !/^\d{2}:\d{2}$/.test(body.time || '')) return fail(res, 400, 'Date ou heure invalide.');
       const start = toMin(body.time);
       let row;
@@ -218,6 +256,8 @@ async function api(req, res, url) {
       if (!created) return fail(res, 409, 'Ce créneau chevauche un autre rendez-vous. Cochez « forcer » pour l’enregistrer quand même.');
       return json(res, 201, { booking: publicBooking(created) });
     }
+    if (p === '/api/admin/calendar-link' && m === 'GET') return json(res, 200, { url: calendarUrl(req) });
+    if (p === '/api/admin/calendar-link' && m === 'POST') { calendarToken(true); return json(res, 200, { url: calendarUrl(req) }); }
     if (p === '/api/admin/bookings/seen' && m === 'POST') {
       db.prepare('UPDATE bookings SET seen = 1 WHERE seen = 0').run();
       return json(res, 200, { ok: true });
@@ -234,7 +274,10 @@ async function api(req, res, url) {
       return json(res, 200, { booking: publicBooking(db.prepare('SELECT * FROM bookings WHERE id = ?').get(Number(one[1]))) });
     }
     if (one && m === 'DELETE') {
-      const r = db.prepare('DELETE FROM bookings WHERE id = ?').run(Number(one[1]));
+      const target = db.prepare('SELECT grp FROM bookings WHERE id = ?').get(Number(one[1]));
+      const r = url.searchParams.get('all') === '1' && target?.grp
+        ? db.prepare("DELETE FROM bookings WHERE grp = ? AND kind = 'block'").run(target.grp)
+        : db.prepare('DELETE FROM bookings WHERE id = ?').run(Number(one[1]));
       return r.changes ? json(res, 200, { ok: true }) : fail(res, 404, 'Rendez-vous introuvable.');
     }
   }
@@ -261,6 +304,11 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    const feed = url.pathname.match(/^\/agenda\/([\w-]{20,64})\.ics$/);
+    if (feed && (req.method === 'GET' || req.method === 'HEAD')) {
+      if (limited('ics:' + ipOf(req), 120, 3600_000)) return send(res, 429, 'Trop de demandes');
+      return serveCalendar(req, res, feed[1]);
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Méthode non autorisée');
     return await staticFile(req, res, url);
   } catch (e) {
