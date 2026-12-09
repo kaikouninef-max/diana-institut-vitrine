@@ -81,13 +81,24 @@ async function readJson(req, limit = 10_000) {
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { throw Object.assign(new Error('JSON invalide.'), { status: 400 }); }
 }
 const cookies = req => Object.fromEntries(String(req.headers.cookie || '').split(';').map(c => c.trim().split('=')).filter(p => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
-const ipOf = req => req.socket.remoteAddress || 'unknown';
+// Derrière un relais HTTPS (Infomaniak, Nginx…), TRUST_PROXY=1 : l’adresse du visiteur et le domaine viennent des en-têtes du relais.
+const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+const firstHeader = v => String(v || '').split(',')[0].trim();
+const ipOf = req => {
+  if (TRUST_PROXY && req.headers['x-forwarded-for']) return String(req.headers['x-forwarded-for']).split(',').pop().trim() || 'unknown';
+  return req.socket.remoteAddress || 'unknown';
+};
+const hostOf = req => (TRUST_PROXY && firstHeader(req.headers['x-forwarded-host'])) || req.headers.host || '';
 const secure = req => process.env.COOKIE_SECURE === '1' || req.headers['x-forwarded-proto'] === 'https';
 // Bloque les requêtes d’écriture venues d’un autre site.
 function sameOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true;
-  try { return new URL(origin).host === req.headers.host; } catch { return false; }
+  try {
+    const host = new URL(origin).host;
+    if (host === hostOf(req) || host === req.headers.host) return true;
+    return !!process.env.PUBLIC_URL && host === new URL(process.env.PUBLIC_URL).host;
+  } catch { return false; }
 }
 
 // Limiteur simple en mémoire
@@ -139,7 +150,7 @@ function calendarToken(reset = false) {
 }
 function publicOrigin(req) {
   if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/$/, '');
-  return `${secure(req) ? 'https' : 'http'}://${req.headers.host}`;
+  return `${secure(req) ? 'https' : 'http'}://${hostOf(req)}`;
 }
 const calendarUrl = req => `${publicOrigin(req)}/agenda/${calendarToken()}.ics`;
 function serveCalendar(req, res, token) {
@@ -150,7 +161,7 @@ function serveCalendar(req, res, token) {
   const from = new Date((dayNum(today) - 60) * 86400000).toISOString().slice(0, 10);
   const to = new Date((dayNum(today) + 400) * 86400000).toISOString().slice(0, 10);
   const rows = db.prepare(`SELECT * FROM bookings WHERE day BETWEEN ? AND ? AND status != 'cancelled' ORDER BY day, start_min`).all(from, to);
-  return send(res, 200, calendarFeed(rows, { host: String(req.headers.host || 'diana').replace(/:\d+$/, '') }), { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+  return send(res, 200, calendarFeed(rows, { host: String(hostOf(req) || 'diana').replace(/:\d+$/, '') }), { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
 }
 
 // ------------------------------------------------------------------ API

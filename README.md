@@ -82,6 +82,16 @@ Sécurité : mots de passe hachés (scrypt), session par cookie `HttpOnly` / `Sa
 
 La réservation a besoin d’un serveur Node.js qui tourne en continu (VPS, Infomaniak, Render, Railway, Fly.io…). Un hébergement statique (le dossier `dist` seul) affichera le site, mais la réservation y sera indisponible : la page Réserver invite alors à appeler l’institut. Variables utiles : `PORT`, `HOST` (`0.0.0.0` sur un serveur), `DB_PATH` (sur un disque persistant), `COOKIE_SECURE=1`, `PUBLIC_URL` (adresse publique en https, utilisée pour le lien du Calendrier de l’iPhone). Créer le compte de la gérante sur le serveur avec `node admin.mjs`. L’abonnement iPhone exige une adresse publique en HTTPS.
 
+## Mise en ligne chez Infomaniak (Hébergement Web, « 1 site Node.js »)
+
+1. Manager Infomaniak → Hébergement Web → **Ajouter un site Node.js**, sur le domaine de l’institut. Version de Node.js : **22 (LTS) ou plus récente**. Activer le certificat SSL (HTTPS).
+2. Importer le code : par Git (ce dépôt) ou par SFTP/SSH, sans le dossier `data/` local.
+3. Commande d’exécution : **`npm start`** (elle génère les pages puis lance le serveur avec `HOST=0.0.0.0`, `TRUST_PROXY=1`, `COOKIE_SECURE=1`). Port : celui indiqué par le Manager (transmis au serveur par la variable `PORT`).
+4. En SSH, dans le dossier du site : **`npm run admin`** pour créer l’identifiant et le mot de passe de la gérante.
+5. Redémarrer l’application depuis le Manager, puis ouvrir `https://<domaine>/admin/`.
+
+Les réservations sont dans `data/reservations.db` sur l’hébergement : le fichier n’est pas dans Git, il survit aux mises à jour du code. Pensez à le sauvegarder régulièrement (les sauvegardes automatiques de l’hébergement le couvrent).
+
 ## Contenu et sources
 
 L’établissement a été confirmé par l’utilisateur : institut Diana, Lausanne, place Saint-François. Le site historique étant compromis, aucun de ses scripts ni de ses ressources n’a été repris.

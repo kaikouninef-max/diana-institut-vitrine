@@ -1,0 +1,14 @@
+{
+  "name": "diana-institut",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site et réservation en ligne de l’Institut Diana (Lausanne)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && HOST=0.0.0.0 TRUST_PROXY=1 COOKIE_SECURE=1 node server.mjs",
+    "local": "node build.mjs && node server.mjs",
+    "admin": "node admin.mjs"
+  }
+}
