@@ -90,7 +90,7 @@ L’établissement a été confirmé par l’utilisateur : institut Diana, Lausa
 - Adresse et raison sociale : https://www.moneyhouse.ch/fr/company/institut-de-beaute-diana-5404082001
 - Adresse et téléphone : annuaire Localsearch 2026, https://www.localsearch.ch/app/uploads/2026/04/602_Weisse_Seiten.pdf ; entrée « Diana Daniela », Place Saint-François 6, 021 323 94 43.
 
-Les descriptions des soins PAYOT reprennent le livret de l’institut , le texte de l’accueil est celui de l’institut, sans date ni fait inventé : à relire et compléter par l’institut. Aucun témoignage client ni résultat de traitement n’a été inventé.
+Les descriptions des soins PAYOT reprennent le livret de l’institut et le texte de l’accueil est celui de l’institut. Aucun témoignage client ni résultat de traitement n’a été inventé.
 
 ## Images
 
