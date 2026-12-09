@@ -46,7 +46,7 @@ Chaque soin des pages « Soins PAYOT » et « Épilation » est un lien : un cli
 - Une seule action par page : « Prendre rendez-vous » (en-tête, bas de chaque page, barre fixe sur mobile).
 - Plus de sélecteur de design ni de fenêtre « offre ».
 
-⚠ **À fournir par l’institut** : le texte « La fondatrice » de l’accueil est une proposition (nom relevé dans l’annuaire : Daniela Diana) et la photo est une image d’ambiance. Remplacer `assets/beauty.jpg` dans le bloc `#fondatrice` de `homePage()` (`build.mjs`) par un vrai portrait.
+Texte de l’accueil (« Depuis 1998 », « Bienvenue à l’Institut Diana », la fondatrice, « Notre devise ») fourni par l’institut, dans la fonction `homePage()` de `build.mjs`. ⚠ **À fournir par l’institut** : la photo de la fondatrice est une image d’ambiance. Remplacer `assets/beauty.jpg` dans le bloc `#fondatrice` de `homePage()` (`build.mjs`) par un vrai portrait.
 
 ## Ancienne version (sauvegarde)
 
@@ -90,7 +90,7 @@ L’établissement a été confirmé par l’utilisateur : institut Diana, Lausa
 - Adresse et raison sociale : https://www.moneyhouse.ch/fr/company/institut-de-beaute-diana-5404082001
 - Adresse et téléphone : annuaire Localsearch 2026, https://www.localsearch.ch/app/uploads/2026/04/602_Weisse_Seiten.pdf ; entrée « Diana Daniela », Place Saint-François 6, 021 323 94 43.
 
-Les descriptions des soins PAYOT reprennent le livret de l’institut ; le texte « La fondatrice » est une proposition de rédaction, sans date ni fait inventé : à relire et compléter par l’institut. Aucun témoignage client ni résultat de traitement n’a été inventé.
+Les descriptions des soins PAYOT reprennent le livret de l’institut , le texte de l’accueil est celui de l’institut, sans date ni fait inventé : à relire et compléter par l’institut. Aucun témoignage client ni résultat de traitement n’a été inventé.
 
 ## Images
 

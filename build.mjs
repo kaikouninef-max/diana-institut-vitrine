@@ -88,6 +88,7 @@ const pageHead = (kicker, title, text) => `    <section class="page-head" aria-l
 const rdvBand = base => `    <section class="rdv" aria-labelledby="rdv-title">
       <p class="kicker reveal">Rendez-vous</p>
       <h2 id="rdv-title" class="reveal">Un moment <em>pour vous.</em></h2>
+      <p class="rdv-note reveal">Sur rendez-vous uniquement. Bilan de peau offert.</p>
       <div class="actions reveal"><a class="btn" href="${base}reserver.html">Prendre rendez-vous</a><a class="btn btn-ghost" href="${TEL}">${PHONE}</a></div>
     </section>`;
 
@@ -96,7 +97,7 @@ const rdvBand = base => `    <section class="rdv" aria-labelledby="rdv-title">
 function homePage() {
   const body = `    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="kicker">Institut de beauté · Lausanne</p>
+        <p class="kicker">Institut de beauté · Lausanne · Depuis 1998</p>
         <h1 id="hero-title">L’art de prendre soin <em>de vous.</em></h1>
         <p class="lead">Place Saint-François, au cœur de Lausanne.</p>
         <div class="actions"><a class="btn" href="reserver.html">Prendre rendez-vous</a></div>
@@ -107,10 +108,10 @@ function homePage() {
     <section class="split section" id="institut" aria-labelledby="institut-title">
       <div class="split-media arch photo reveal"><img src="assets/ritual.jpg" alt="Un instant de détente pendant un soin du visage" width="1600" height="1067" loading="lazy"></div>
       <div class="split-text">
-        <p class="kicker reveal">L’institut</p>
-        <h2 id="institut-title" class="reveal">Un lieu calme, <em>au cœur de la ville.</em></h2>
-        <p class="reveal">À deux pas de l’église Saint-François, l’Institut Diana vous reçoit sur rendez-vous, dans un cadre intime et apaisant.</p>
-        <p class="reveal">Ambassadrice de la maison PAYOT Paris, l’institut prend le temps de comprendre votre peau : chaque rendez-vous commence par un bilan offert.</p>
+        <p class="kicker reveal">Depuis 1998</p>
+        <h2 id="institut-title" class="reveal">Bienvenue à <em>l’Institut Diana.</em></h2>
+        <p class="reveal">Une adresse confidentielle à Lausanne, où la beauté se vit dans le calme, l’écoute et l’excellence.</p>
+        <p class="reveal">Fondé par Daniela Diana, l’Institut est depuis 1998 le reflet d’une conviction : chaque femme est unique, chaque peau est unique, chaque soin doit l’être aussi.</p>
         <ul class="facts reveal"><li>Place Saint-François 6</li><li>Ambassadrice PAYOT Paris</li><li>Sur rendez-vous</li></ul>
       </div>
     </section>
@@ -120,10 +121,15 @@ function homePage() {
       <div class="split-text">
         <p class="kicker reveal">La fondatrice</p>
         <h2 id="fondatrice-title" class="reveal">Daniela <em>Diana</em></h2>
-        <p class="reveal">L’institut porte son nom. Daniela l’a imaginé comme une adresse où l’on prend le temps : écouter d’abord, conseiller ensuite, et choisir le soin juste pour chaque peau.</p>
-        <p class="reveal">Elle a fait le choix de PAYOT Paris, une maison qui place le geste au cœur du soin.</p>
-        <blockquote class="quote reveal">« Prendre soin, c’est d’abord prendre le temps. »</blockquote>
+        <p class="reveal">Ici, le soin est personnalisé.<br>Il commence toujours par un bilan de peau offert, un temps d’échange, un regard attentif.</p>
+        <p class="reveal">Et il est toujours validé par Diana.<br>C’est elle qui vous accueille, qui vous écoute, qui choisit le protocole juste pour vous.</p>
       </div>
+    </section>
+
+    <section class="devise section" aria-labelledby="devise-title">
+      <p class="kicker reveal" id="devise-title">Notre devise</p>
+      <blockquote class="devise-quote reveal">« Ne fais pas aux autres ce que tu n’aimerais pas qu’on te fasse. »</blockquote>
+      <p class="reveal">Elle guide chaque geste, chaque soin, chaque accueil.<br>Prendre soin de vous, comme nous aimerions être prises en charge. Avec respect, douceur et honnêteté.</p>
     </section>
 
 ${rdvBand('')}

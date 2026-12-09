@@ -119,6 +119,11 @@ address{font-style:normal}
 .rdv{text-align:center;padding:clamp(80px,11vw,140px) var(--gutter);border-top:1px solid var(--line)}
 .rdv .actions{justify-content:center}
 .section-soft+.rdv{border-top:0}
+.rdv-note{font-style:italic;color:var(--muted);margin:-6px 0 30px}
+.devise{text-align:center;max-width:860px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.devise-quote{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.25;color:var(--deep);margin:18px 0 28px}
+.devise p:last-child{color:var(--muted);line-height:1.8}
+.devise+.rdv{border-top:0;padding-top:0}
 
 /* Comment nous trouver : texte + carte */
 .find{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,90px);align-items:center;padding:clamp(70px,9vw,120px) max(var(--gutter),calc((100vw - var(--max)) / 2))}
